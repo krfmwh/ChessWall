@@ -1,0 +1,89 @@
+{
+ "updated": "2026-12-05",
+ "aktuell": [
+  {
+   "id": "wm26-g6",
+   "title": "Sindarovs Qualitätsopfer",
+   "players": "Gukesh – Sindarov",
+   "white": "Gukesh",
+   "black": "Sindarov",
+   "year": 2026,
+   "date": "2026-11-30",
+   "event": "WM 2026 · Partie 6 · Genf",
+   "hero": "b",
+   "story": "Herausforderer Sindarov opfert schon im 13. Zug einen Turm für einen Springer – und schlägt den Weltmeister in 25 Zügen. Damit führt er 4:2.",
+   "pgn": "1.e4 c5 2.Nf3 g6 3.d4 cxd4 4.Qxd4 Nf6 5.e5 Nc6 6.Qa4 Nd5 7.Bd2 Bg7 8.Nc3 Nb6 9.Qf4 O-O 10.O-O-O f6 11.exf6 Rxf6 12.Qg3 d5 13.Be3 Rxf3 14.Qxf3 d4 15.Ne4 Be6 16.Bf4 Bd5 17.a3 Qd7 18.Nc5 Qc8 19.Ne4 Na5 20.Bd3 Qc6 21.Qe2 Nac4 22.Rde1 Rc8 23.Qg4 Na4 24.Re2 Naxb2 25.Bxc4 Qxc4 0-1",
+   "marks": {
+    "stark": [
+     [
+      "10...f6",
+      "Sindarov öffnet sofort die f-Linie."
+     ],
+     [
+      "23...Na4",
+      "Der entscheidende Springerzug – danach bricht Weiß zusammen."
+     ]
+    ],
+    "brill": [
+     [
+      "13...Rxf3",
+      "Turm gegen Springer: Der Läufer auf g7 bekommt die lange Diagonale, der weiße König steht plötzlich offen."
+     ]
+    ]
+   }
+  }
+ ],
+ "flashback": [
+  {
+   "id": "wm16-tb4",
+   "title": "Carlsens Damenopfer zum WM-Titel",
+   "players": "Carlsen – Karjakin",
+   "white": "Carlsen",
+   "black": "Karjakin",
+   "year": 2016,
+   "date": "2016-11-30",
+   "event": "WM 2016 · Tiebreak 4 · New York",
+   "hero": "w",
+   "story": "Am 26. Geburtstag von Magnus Carlsen: Im letzten Schnellschach-Tiebreak beendet er das WM-Match mit einem Damenopfer.",
+   "pgn": "1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.f3 e5 6.Nb3 Be7 7.c4 a5 8.Be3 a4 9.Nc1 O-O 10.Nc3 Qa5 11.Qd2 Na6 12.Be2 Nc5 13.O-O Bd7 14.Rb1 Rfc8 15.b4 axb3 16.axb3 Qd8 17.Nd3 Ne6 18.Nb4 Bc6 19.Rfd1 h5 20.Bf1 h4 21.Qf2 Nd7 22.g3 Ra3 23.Bh3 Rca8 24.Nc2 R3a6 25.Nb4 Ra5 26.Nc2 b6 27.Rd2 Qc7 28.Rbd1 Bf8 29.gxh4 Nf4 30.Bxf4 exf4 31.Bxd7 Qxd7 32.Nb4 Ra3 33.Nxc6 Qxc6 34.Nb5 Rxb3 35.Nd4 Qxc4 36.Nxb3 Qxb3 37.Qe2 Be7 38.Kg2 Qe6 39.h5 Ra3 40.Rd3 Ra2 41.R3d2 Ra3 42.Rd3 Ra7 43.Rd5 Rc7 44.Qd2 Qf6 45.Rf5 Qh4 46.Rc1 Ra7 47.Qxf4 Ra2+ 48.Kh1 Qf2 49.Rc8+ Kh7 50.Qh6+ 1-0",
+   "marks": {
+    "brill": [
+     [
+      "50.Qh6+",
+      "Nimmt der König, folgt Rh8#. Nimmt der Bauer, folgt Rxf7#. Karjakin gab auf – Carlsen bleibt Weltmeister."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tal-larsen",
+   "title": "Tals Trojanisches Pferd",
+   "players": "Tal – Larsen",
+   "white": "Tal",
+   "black": "Larsen",
+   "year": 1965,
+   "date": "1965-08-08",
+   "event": "Kandidatenmatch · Partie 10 · Bled",
+   "hero": "w",
+   "story": "Das Match steht unentschieden, alles hängt an dieser Partie. Mikhail Tal opfert einen Springer auf d5 – Larsen nimmt an und verliert. Gezeigt wird die Partie bis zum Opfer; Tal gewann.",
+   "pgn": "1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 e6 5.Nc3 d6 6.Be3 Nf6 7.f4 Be7 8.Qf3 O-O 9.O-O-O Qc7 10.Ndb5 Qb8 11.g4 a6 12.Nd4 Nxd4 13.Bxd4 b5 14.g5 Nd7 15.Bd3 b4 16.Nd5 exd5 17.exd5",
+   "marks": {
+    "brill": [
+     [
+      "16.Nd5",
+      "Ein Springeropfer, das die e-Linie aufreißt – typisch Tal: erst opfern, dann rechnen."
+     ]
+    ]
+   }
+  },
+  {
+   "ref": "fischer"
+  },
+  {
+   "ref": "kasparov"
+  },
+  {
+   "ref": "oper"
+  }
+ ]
+}
