@@ -1433,23 +1433,46 @@ const sfx = {
       else if (this.ctx.state === 'running') this.primed = true;
     }
   },
-  knock(t0, freq, vol, dur) {
-    const c = this.ctx, n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 5);
-    const src = c.createBufferSource(); src.buffer = buf;
-    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = freq; bp.Q.value = 1.4;
-    const g = c.createGain(); g.gain.value = vol;
-    src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t0);
-    const o = c.createOscillator(); o.type = 'sine';
-    o.frequency.setValueAtTime(freq / 7, t0); o.frequency.exponentialRampToValueAtTime(freq / 13, t0 + .08);
-    const og = c.createGain(); og.gain.setValueAtTime(vol * .7, t0); og.gain.exponentialRampToValueAtTime(.001, t0 + .09);
-    o.connect(og); og.connect(c.destination); o.start(t0); o.stop(t0 + .1);
-  },
-  tone(t0, f, vol, dur, type) {
-    const c = this.ctx, o = c.createOscillator(), g = c.createGain();
-    o.type = type || 'sine'; o.frequency.value = f;
-    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .012); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
-    o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + .02);
+  // Klänge werden einmal berechnet (Holz-Anschlag mit Brett-Resonanz, Marimba-Glocken) und dann nur abgespielt
+  build() {
+    const c = this.ctx, sr = c.sampleRate, N = s => Math.max(1, Math.floor(sr * s));
+    let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647 * 2 - 1;
+    const buf = (dur, fn) => { const a = new Float32Array(N(dur)); fn(a); const fs = Math.floor(a.length * .22); for (let i = 0; i < fs; i++) a[a.length - 1 - i] *= .5 - .5 * Math.cos(Math.PI * i / fs); let m = 0; for (let i = 0; i < a.length; i++) m = Math.max(m, Math.abs(a[i])); if (m) for (let i = 0; i < a.length; i++) a[i] *= .92 / m; const ab = c.createBuffer(1, a.length, sr); ab.getChannelData(0).set(a); return ab; };
+    // Figur setzt auf Holzbrett: unharmonische Holz-Moden + kurzer Klick + tiefer Brett-Ton
+    const hit = (a, t0, f1, amp, bright, decay) => {
+      const i0 = N(t0), modes = [[1, 1, 1], [2.32, .5, .6], [4.25, .3 * bright, .38], [6.1, .16 * bright, .24], [8.93, .08 * bright, .16]];
+      for (let i = i0; i < a.length; i++) {
+        const t = (i - i0) / sr; let v = 0;
+        for (const [r, am, dk] of modes) v += am * Math.exp(-t / (decay * dk)) * Math.sin(2 * Math.PI * f1 * r * t);
+        if (t < .003) v += rnd() * (1 - t / .003) * 1.1 * bright;
+        v += .6 * Math.exp(-t / .03) * Math.sin(2 * Math.PI * 128 * t) + .25 * Math.exp(-t / .012) * Math.sin(2 * Math.PI * 260 * t);
+        a[i] += v * amp;
+      }
+    };
+    // Marimba-artige Glocke (Grundton, 4. und 10. Teilton)
+    const bell = (a, t0, f, amp, dur) => {
+      const i0 = N(t0);
+      for (let i = i0; i < a.length; i++) {
+        const t = (i - i0) / sr, att = Math.min(1, t / .002);
+        a[i] += amp * att * (Math.exp(-t / dur) * Math.sin(2 * Math.PI * f * t) + .2 * Math.exp(-t / (dur * .18)) * Math.sin(2 * Math.PI * f * 3.99 * t) + .07 * Math.exp(-t / (dur * .07)) * Math.sin(2 * Math.PI * f * 9.9 * t));
+      }
+    };
+    const sparkle = (a, t0, n, amp) => { for (let k = 0; k < n; k++) bell(a, t0 + k * .035 + Math.abs(rnd()) * .03, 2600 + Math.abs(rnd()) * 2200, amp * (1 - k / n), .07); };
+    const pad = (a, t0, fs, amp, dur) => { const i0 = N(t0); for (let i = i0; i < a.length; i++) { const t = (i - i0) / sr, env = Math.min(1, t / .09) * Math.exp(-t / dur); let v = 0; for (const f of fs) v += Math.sin(2 * Math.PI * f * t) + .25 * Math.sin(4 * Math.PI * f * t); a[i] += amp * env * v / fs.length; } };
+    const B = {};
+    B.move = [560, 590, 535].map(f => buf(.2, a => hit(a, 0, f, 1, .8, .045)));
+    B.capture = [[740, 470], [700, 450]].map(([f, g]) => buf(.24, a => { hit(a, 0, f, 1, 1.15, .038); hit(a, .03, g, .75, .7, .05); }));
+    B.castle = [buf(.36, a => { hit(a, 0, 575, 1, .85, .045); hit(a, .13, 520, .9, .8, .045); })];
+    B.check = [buf(.7, a => { hit(a, 0, 600, 1, .9, .045); bell(a, .03, 1319, .45, .16); bell(a, .03, 2637, .1, .08); })];
+    B.mate = [buf(2.0, a => { hit(a, 0, 620, 1, 1, .05); [1047, 1319, 1568, 2093].forEach((f, i) => bell(a, .07 + i * .09, f, .55, .38)); pad(a, .07, [262, 330, 392], .18, .55); })];
+    B.good = [buf(1.1, a => { bell(a, 0, 1175, .7, .18); bell(a, .09, 1568, .75, .24); })];
+    B.wrong = [buf(.32, a => { hit(a, 0, 230, .9, .25, .05); hit(a, .1, 185, .8, .2, .06); })];
+    B.brilliant = [buf(1.7, a => { [1319, 1568, 1976, 2637].forEach((f, i) => bell(a, i * .055, f, .6, .3)); sparkle(a, .2, 7, .2); })];
+    B.genial = [buf(2.4, a => { pad(a, 0, [262, 330, 392, 523], .3, .7); [1047, 1319, 1568, 2093, 2637, 3136].forEach((f, i) => bell(a, .02 + i * .06, f, .6, .38)); sparkle(a, .38, 10, .22); })];
+    this.bufs = B;
+    const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 3; comp.attack.value = .002; comp.release.value = .12;
+    const g = c.createGain(); g.gain.value = .95; comp.connect(g); g.connect(c.destination);
+    this.out = comp;
   },
   play(kind) {
     if (!this.on) return;
@@ -1460,16 +1483,13 @@ const sfx = {
     else c.resume().then(() => { if (c.state === 'running') this.render(kind); }).catch(() => { });
   },
   render(kind) {
-    const c = this.ctx, t = c.currentTime + .005;
     try {
-      if (kind === 'move') this.knock(t, 1500, .6, .055);
-      else if (kind === 'capture') { this.knock(t, 2100, .85, .06); this.knock(t + .045, 1150, .55, .06); }
-      else if (kind === 'castle') { this.knock(t, 1500, .55, .055); this.knock(t + .11, 1300, .55, .055); }
-      else if (kind === 'check') { this.knock(t, 1600, .55, .05); this.tone(t + .02, 988, .16, .3); this.tone(t + .02, 1480, .07, .24); }
-      else if (kind === 'mate') { this.knock(t, 1600, .6, .06); [523, 659, 784, 1047].forEach((f, i) => this.tone(t + .07 + i * .09, f, .14, .55)); }
-      else if (kind === 'wrong') { this.tone(t, 165, .22, .16, 'triangle'); this.tone(t + .1, 130, .2, .2, 'triangle'); }
-      else if (kind === 'good') { this.tone(t, 784, .13, .16); this.tone(t + .1, 1175, .13, .28); }
-      else if (kind === 'genial') [880, 1109, 1319, 1760].forEach((f, i) => this.tone(t + i * .07, f, .11, .45));
+      if (!this.bufs) this.build();
+      const list = this.bufs[kind] || this.bufs.move;
+      const src = this.ctx.createBufferSource();
+      src.buffer = list[Math.floor(Math.random() * list.length)];
+      src.playbackRate.value = kind === 'move' || kind === 'capture' ? .97 + Math.random() * .06 : 1;
+      src.connect(this.out); src.start(this.ctx.currentTime + .003);
     } catch (e) { }
   }
 };
@@ -1867,8 +1887,41 @@ function sacValue(fen, uci) {
   const side = c.turn;
   const captured = m.cap ? L.SEEV[Math.abs(m.cap)] : 0;
   c.make(m);
-  const { loss } = L.hangingLoss(c, side);
+  let { loss, sq } = L.hangingLoss(c, side);
+  // Schach: Der Gegner muss erst das Schach abwehren – eine hängende Figur zählt nur,
+  // wenn er sie mit einem legalen Zug sofort schlagen kann.
+  if (loss > 0 && c.inCheck() && !c.legal().some(x => x.to === sq)) loss = 0;
   return loss - captured;
+}
+// Alte Analysen nachprüfen: falsche Opfer (z. B. bei Schachgeboten) herabstufen
+function revalidateSacs(an, g) {
+  if (!an || !an.moves || !g) return false;
+  let dirty = false;
+  for (const mv of an.moves) {
+    if (mv.cls !== 'genial' && mv.cls !== 'brillant') continue;
+    const fen = g.fens[mv.i];
+    if (!fen) continue;
+    const sv = sacValue(fen, mv.uci);
+    const need = mv.cls === 'genial' ? 3 : 2;
+    if (sv >= need) continue;
+    const down = mv.cls === 'genial' && sv >= 2 ? 'brillant' : (mv.best === mv.uci || !mv.best ? 'bester' : 'exzellent');
+    an.counts[mv.mover][mv.cls] = Math.max(0, (an.counts[mv.mover][mv.cls] || 0) - 1);
+    an.counts[mv.mover][down] = (an.counts[mv.mover][down] || 0) + 1;
+    mv.cls = down; mv.sac = sv; dirty = true;
+  }
+  return dirty;
+}
+// Gespeicherte brillante/geniale Momente nachprüfen (einmal beim Start)
+function cleanHighlights() {
+  if (store.get('mig.sac1')) return;
+  const hl = store.get('highlights', []).filter(h => {
+    if (!h.fen || !h.uci) return true;
+    const sv = sacValue(h.fen, h.uci);
+    if (h.cls === 'genial' && sv < 3) { if (sv >= 2) { h.cls = 'brillant'; return true; } return false; }
+    return !(h.cls === 'brillant' && sv < 2);
+  });
+  store.set('highlights', hl);
+  store.set('mig.sac1', 1);
 }
 
 // ===== Bots =====
@@ -2815,7 +2868,7 @@ function playGame(o) {
         st.badge = { sq: L.sqFrom(uci.slice(2, 4)), cls };
         st.prevChk = chk;
         refresh(false);
-        if (cls === 'genial' || cls === 'brillant') sfx.play('genial');
+        if (cls === 'genial' || cls === 'brillant') sfx.play(cls === 'genial' ? 'genial' : 'brilliant');
         if (cls === 'fehler' || cls === 'patzer') {
           st.busy = false; st.waitDecision = true; refresh(false);
           const why = coachExplainMistake(st.chess.fen(), chk.lines);
@@ -2946,7 +2999,7 @@ async function postGameReview(rec, box) {
   box.innerHTML = verdictHTML(rec, an, g);
   const bb = $('[data-best]', box); if (bb) bb.onclick = () => nav.replace(analysisView, rec, +bb.dataset.best - 1);
   const cnt = an.counts[rec.userColor] || {};
-  if (cnt.genial || cnt.brillant) { sfx.play('genial'); celebrate(box); }
+  if (cnt.genial || cnt.brillant) { sfx.play(cnt.genial ? 'genial' : 'brilliant'); celebrate(box); }
 }
 
 // ===== Elo-Test =====
@@ -3129,6 +3182,7 @@ function analysisView(rec, startPly) {
   let g;
   try { g = L.parsePGN(rec.pgn); } catch (e) { m.innerHTML = `<p class="empty">Diese Partie konnte nicht gelesen werden: ${esc(e.message)}</p>`; return; }
   let an = analysisCache(rec.id);
+  if (an && revalidateSacs(an, g)) { analysisCache(rec.id, an); if (rec.userColor) updateMoveStats(rec, an, rec.userColor); }
   let ply = startPly != null ? startPly + 1 : 0;
   let flip = rec.userColor === 'b';
   let running = false, vr = null, vtok = 0;
@@ -3270,7 +3324,7 @@ function analysisView(rec, startPly) {
     if (p === ply + 1) {
       sfx.play(moveKind(new L.Chess(g.fens[ply]), g.ucis[ply]));
       const mv = an && an.moves[ply];
-      if (mv && (mv.cls === 'genial' || mv.cls === 'brillant')) setTimeout(() => sfx.play('genial'), 160);
+      if (mv && (mv.cls === 'genial' || mv.cls === 'brillant')) setTimeout(() => sfx.play(mv.cls === 'genial' ? 'genial' : 'brilliant'), 160);
     } else if (!(o && o.silent)) sfx.play('move');
     ply = p; draw(o);
   };
@@ -3301,7 +3355,7 @@ function analysisView(rec, startPly) {
     if (fresh) {
       const c = rec.userColor || 'w', cnt = an.counts[c] || {};
       const good = cnt.genial || cnt.brillant || (an.acc[c] || 0) >= 85 || rec.win;
-      if (good) { celebrate($('.verdict', ex)); sfx.play(cnt.genial || cnt.brillant ? 'genial' : 'good'); }
+      if (good) { celebrate($('.verdict', ex)); sfx.play(cnt.genial ? 'genial' : cnt.brillant ? 'brilliant' : 'good'); }
     }
     const gr = $('#gr', ex);
     const drawGraph = () => {
@@ -3385,7 +3439,7 @@ function bestScreen(tab, sort, filt) {
       try { await idb.putMany(games.filter(g => g.win)); } catch (e) { }
       const found = await scanGames(games, box);
       toast(found ? `${found} neue Momente gefunden!` : 'Fertig – diesmal keine neuen brillanten Züge.');
-      if (found) sfx.play('genial');
+      if (found) sfx.play('brilliant');
       nav.replace(bestScreen, tab, sort);
     };
   };
@@ -3456,7 +3510,7 @@ function bestScreen(tab, sort, filt) {
       if (!pick.length) { toast('Keine passenden Siege gefunden.'); return; }
       const found = await scanGames(pick, $('#ist', tc));
       toast(found ? `${found} neue Momente – schau unter „Momente“!` : 'Fertig – keine neuen brillanten Züge.');
-      if (found) sfx.play('genial');
+      if (found) sfx.play('brilliant');
     };
   });
   function bindImport() {
@@ -3930,7 +3984,7 @@ function findMoveGame(id, mode) {
       const st = tries === 0 && !hint ? store.get('ftmStreak', 0) + 1 : 0;
       store.set('ftmStreak', st);
       sfx.play(moveKind(new L.Chess(g.fens[ply]), uci));
-      setTimeout(() => sfx.play('genial'), 200);
+      setTimeout(() => sfx.play(pts === 3 ? 'genial' : 'brilliant'), 200);
       if (pts === 3) celebrate($('#bwrap', m));
       reveal(true, pts, uci, st);
       return true;
@@ -4115,7 +4169,7 @@ function legendView(id) {
   const go = p => {
     if (vr) { vtok++; vr = null; }
     p = clamp(p, 0, N); if (p === ply) { draw(); return; }
-    if (p === ply + 1) { sfx.play(moveKind(new L.Chess(g.fens[ply]), g.ucis[ply])); if (marks[ply] && (marks[ply].cls === 'genial' || marks[ply].cls === 'brillant')) setTimeout(() => sfx.play('genial'), 180); }
+    if (p === ply + 1) { sfx.play(moveKind(new L.Chess(g.fens[ply]), g.ucis[ply])); if (marks[ply] && (marks[ply].cls === 'genial' || marks[ply].cls === 'brillant')) setTimeout(() => sfx.play(marks[ply].cls === 'genial' ? 'genial' : 'brilliant'), 180); }
     else sfx.play('move');
     ply = p; draw();
   };
@@ -4834,7 +4888,12 @@ function rewindScreen() {
   const eta = () => { const n = store.get('rwScan', 8); $('#rweta', m).textContent = n ? `Dauer: etwa ${fmtDur(n * 20)} – überspringbar.` : 'Dauert je nach Anzahl deiner Siege länger – überspringbar.'; };
   $$('#rwn button', m).forEach(b => b.onclick = () => { store.set('rwScan', +b.dataset.n); $$('#rwn button', m).forEach(x => x.classList.toggle('on', x === b)); eta(); });
   eta();
-  if ($('#see', m)) $('#see', m).onclick = () => showRewind(m, cache.s, cache.online);
+  if ($('#see', m)) $('#see', m).onclick = () => {
+    const s = cache.s, hl = store.get('highlights', []).filter(h => h.date >= Date.UTC(year, 0, 1));
+    s.genial = hl.filter(h => h.cls === 'genial').length; s.brill = hl.filter(h => h.cls === 'brillant').length;
+    s.genialEx = hl.find(h => h.cls === 'genial') || null; s.brillEx = hl.find(h => h.cls === 'brillant') || null;
+    showRewind(m, s, cache.online);
+  };
   $('#go', m).onclick = async () => {
     const intro = $('.rw-intro', m);
     intro.innerHTML = `<div class="rw-load"><div class="rw-badge sm">${year}</div><p class="small" id="ldt">Sammle deine Partien …</p><div class="progress"><i id="ldp" style="width:3%"></i></div><button class="linkbtn" id="sk" hidden>Brillanz-Suche überspringen</button></div><div id="wpz"></div>`;
@@ -5113,6 +5172,7 @@ function gate(onOk) {
 // ===== Start =====
 engine.init();
 loadNews();
+try { cleanHighlights(); } catch (e) { }
 gate(() => { nav.home(); openSharedFromHash(); });
 
 </script>
