@@ -403,6 +403,119 @@ input[type=date]{width:100%;min-height:46px;border:1px solid var(--line);border-
 .calrow b{display:block}
 /* Rewind */
 .rw-opt{margin:0 auto 14px;max-width:420px;text-align:left}.rw-opt span{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--muted)}.rw-opt small{display:block;margin-top:6px;color:var(--muted);font-size:12px}
+/* ===== Rewind 2: eigene Karten mit Grafiken ===== */
+.rw-prog{display:flex;gap:4px;margin:2px 0 10px}
+.rw-prog i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .25s}
+.rw-prog i.on{background:var(--ink)}
+.rw-card{min-height:min(72dvh,620px);align-items:flex-start;padding:26px 22px 40px;overflow:hidden}
+.rw-in{position:relative;z-index:1;width:100%}
+.th-g{background:linear-gradient(160deg,#2f6b4e,#173a2a)}
+.th-v{background:linear-gradient(160deg,#6a4bd6,#2e1c78)}
+.th-p{background:linear-gradient(160deg,#ff3d9a,#9e0f5d)}
+.th-t{background:linear-gradient(160deg,#17b8ad,#0a5c57)}
+.th-k{background:linear-gradient(160deg,#25252d,#0a0a0d)}
+.th-c{background:#fbf8f1;color:#1b1e1a!important;box-shadow:inset 0 0 0 1px #e3ddcf}
+.th-gold{background:linear-gradient(160deg,#f0d27e,#c99a3c);color:#24190a!important}
+.rw-deco{position:absolute;right:-34px;bottom:-26px;width:62%;max-width:300px;opacity:.11;pointer-events:none;z-index:0}
+.rw-deco g{fill:currentColor;stroke:none}.rw-deco .d,.rw-deco .cut,.rw-deco .sh,.rw-deco .e{display:none}
+.rw-card.vis .rw-deco{animation:rwFloat 1.2s ease-out}
+@keyframes rwFloat{from{transform:translateY(24px) rotate(-6deg);opacity:0}}
+.rw-in>small{display:block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-bottom:10px}
+.rw-lead{font-size:17px!important;line-height:1.4;margin:10px 0 0!important;opacity:.95}
+.rw-note{font-size:14px!important;opacity:.8;margin:10px 0 0!important}
+.rw-unit{font-size:.32em;margin-left:6px;letter-spacing:0;font-weight:800;opacity:.85}
+.rw-mid{font-size:clamp(30px,9vw,42px)!important}
+.rw-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.rw-tile{background:rgba(255,255,255,.14);border-radius:14px;padding:12px 12px 10px;backdrop-filter:blur(2px)}
+.th-c .rw-tile{background:#fff;box-shadow:0 1px 0 #e3ddcf}.th-gold .rw-tile{background:rgba(255,255,255,.45)}
+.rw-tile b{display:block;font-size:24px;line-height:1.05;font-weight:800}
+.rw-tile span{font-size:12.5px;opacity:.85;line-height:1.25;display:block;margin-top:3px}
+.rw-card.vis .rw-tile{animation:rwUp .5s ease-out both}.rw-card.vis .rw-tile:nth-child(2){animation-delay:.08s}.rw-card.vis .rw-tile:nth-child(3){animation-delay:.16s}
+@keyframes rwUp{from{transform:translateY(14px);opacity:0}}
+.rw-chart{display:block;width:100%;height:150px;margin-top:18px;overflow:visible}
+.rw-axis{display:flex;justify-content:space-between;font-size:12.5px;opacity:.8;margin-top:4px}
+.rw-heat{display:block;width:100%;margin-top:18px}
+.rw-heat .h0{fill:rgba(255,255,255,.08)}.rw-heat .h1{fill:#2f6b4e}.rw-heat .h2{fill:#4f9c73}.rw-heat .h3{fill:#7cc29b}.rw-heat .h4{fill:#ff2e93}
+.rw-heatlab{display:flex;justify-content:space-between;font-size:11.5px;opacity:.7;margin-top:4px;padding-right:20%}
+.rw-bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;height:190px;margin-top:20px}
+.rw-bars>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.rw-bars i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:#d9d3c3;transform-origin:bottom}
+.rw-bars b{font-size:13px}.rw-bars span{font-size:11px;opacity:.75;white-space:nowrap}
+.rw-bars .top i{background:linear-gradient(180deg,#6a4bd6,#ff2e93)}.rw-bars .top b{color:#ff2e93}
+.rw-card.vis .rw-bars i{animation:rwGrow .7s ease-out both}
+@keyframes rwGrow{from{transform:scaleY(0)}}
+.rw-stk{margin-top:18px}
+.rw-stkh{display:flex;justify-content:space-between;font-size:16px;margin-bottom:6px}
+.rw-stkb{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px;background:rgba(0,0,0,.08)}
+.rw-stkb i{display:block;height:100%}
+.rw-card.vis .rw-stkb{animation:rwWide .8s ease-out both}
+@keyframes rwWide{from{clip-path:inset(0 100% 0 0)}}
+.rw-stkl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:13px}
+.rw-stkl i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.rw-board{width:min(78%,300px);margin:18px auto 0;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.rw-card.vis .rw-board{animation:rwUp .6s ease-out both}
+.rw-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;justify-content:center}
+.rw-chips span{background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700}
+.rw-mvp{width:96px;height:96px;margin:4px 0 6px}
+.rw-mvp svg{width:100%;height:100%}
+.rw-card.vis .rw-mvp{animation:rwPop .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes rwPop{from{transform:scale(.4);opacity:0}}
+.rw-duel{display:flex;gap:3px;margin-top:20px;height:38px;border-radius:12px;overflow:hidden;font-weight:800}
+.rw-duel span{display:grid;place-items:center;min-width:34px}
+.rw-duel span:nth-child(1){background:#7cc29b;color:#0c1a12}.rw-duel span:nth-child(2){background:rgba(255,255,255,.35)}.rw-duel span:nth-child(3){background:#ff2e93}
+.rw-duell{display:flex;justify-content:space-between;font-size:12px;opacity:.8;margin-top:5px}
+.rw-streak{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;align-items:center}
+.rw-streak i{width:16px;height:16px;border-radius:50%;background:#7cc29b;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.rw-card.vis .rw-streak i{animation:rwPop .4s ease-out both}
+.rw-streak span{font-weight:800}
+.rw-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.rw-sum div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px}
+.rw-sum b{display:block;font-size:22px;line-height:1.1}.rw-sum span{font-size:12px;opacity:.8}
+.rw-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.rw-nav{display:flex;gap:8px}
+.iconbtn.pri{background:var(--ink);color:var(--bg)}
+.iconbtn svg{width:22px;height:22px}
+
+.rw-foot .linkbtn{white-space:nowrap}
+/* Rewind: Laden mit Rätseln, Gesamtbild */
+.rw-btns{max-width:420px;margin:0 auto}
+.rw-load{max-width:420px;margin:0 auto 10px;text-align:center}
+.rw-badge.sm{font-size:26px;padding:8px 14px;border-radius:14px}
+.wp{max-width:420px;margin:0 auto;text-align:left;background:var(--surface);border-radius:var(--r);padding:12px;box-shadow:0 1px 0 var(--line)}
+.wph{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rw-persona{background:linear-gradient(120deg,#ff2e93,#6a4bd6);border-radius:16px;padding:12px 14px;margin:6px 0 10px}
+.rw-persona span{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.rw-persona b{font-size:26px;line-height:1.1}
+.rw-poster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;grid-auto-flow:dense}
+.rw-poster .pt b.num{white-space:nowrap}
+.rw-poster .pt{background:rgba(255,255,255,.09);border-radius:14px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;min-height:76px;overflow:hidden}
+.rw-poster .pt b{font-size:20px;line-height:1.1;font-weight:800;word-break:break-word}
+.rw-poster .pt b small{font-size:12px;margin-left:2px;opacity:.8}
+.rw-poster .pt span{font-size:11.5px;opacity:.75;line-height:1.25}
+.rw-poster .pt.big{grid-row:span 2;background:linear-gradient(160deg,#2f6b4e,#1d4532)}
+.rw-poster .pt.big b{font-size:44px}
+.rw-poster .pt.wide{grid-column:span 2;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:8px}
+.rw-poster .pt.wide>span{order:-1}
+.rw-poster .pt.wide:not(:has(svg)){flex-direction:column;align-items:flex-start;justify-content:flex-end}
+.rw-poster .pt.ptmate{grid-row:span 2;justify-content:space-between;background:linear-gradient(160deg,#ff3d9a,#9e0f5d)}
+.rw-poster .pt.ptmate b{font-size:15px}
+.rw-poster .ptb{border-radius:8px;overflow:hidden;margin-bottom:6px}
+.rw-poster .ptp{width:44px;height:44px;margin-bottom:4px}.rw-poster .ptp svg{width:100%;height:100%}
+.rw-poster .pt.pk b{color:#ff8cc4}
+.rw-spark{width:55%;height:38px;flex:none}
+.rw-donut{width:54px;height:54px;margin-bottom:2px}
+.rw-brand{text-align:center;font-weight:800;letter-spacing:.04em;margin-top:12px;opacity:.85}
+.search{display:flex;align-items:center;gap:8px;margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.search svg{width:18px;height:18px;color:var(--muted);flex:none}
+.search input{border:0;background:none;min-height:44px;padding:0;flex:1;outline:none}
+.gnames{display:flex;align-items:center;gap:6px;min-width:0}.gnames .dotc{width:11px;height:11px;border-radius:3px;border:1.5px solid #2b2f2a;flex:none}
+.rw-poster small{display:inline!important;margin:0 0 0 2px!important;font-size:12px!important;opacity:.8}
+.rw-poster .pt.spark{flex-direction:column;align-items:stretch;justify-content:space-between}
+.rw-poster .pt.spark .rw-spark{width:100%;height:40px}
+.rw-poster .pt.spark span{order:0}
+.rw-poster .pt.full{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;min-height:0;padding:12px 14px}
+.rw-poster .pt.full span{font-size:12.5px;flex:none}.rw-poster .pt.full b{font-size:17px;text-align:right}
+.rw-poster .pt.spark div b{display:inline;margin-right:6px}
 
 </style>
 </head><body>
@@ -1301,13 +1414,22 @@ const fmtEval = (line, turnSign) => {
 };
 
 // ===== Töne (synthetisch, keine Dateien) =====
+const SILENT_WAV = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
 const sfx = {
   ctx: null,
   get on() { return store.get('sound', true); },
+  // iOS: Töne auch bei Lautlos-Schalter (Wiedergabe-Modus statt „Umgebung“)
+  session() { try { if (navigator.audioSession) navigator.audioSession.type = store.get('soundSilent', true) ? 'playback' : 'ambient'; } catch (e) { } },
   unlock() {
+    if (!this.on) return;
+    this.session();
     if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } }
-    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => { });
-    if (!this.primed) { try { const b = this.ctx.createBuffer(1, 1, 22050), s = this.ctx.createBufferSource(); s.buffer = b; s.connect(this.ctx.destination); s.start(0); this.primed = true; } catch (e) { } }
+    if (this.ctx.state !== 'running') this.ctx.resume().catch(() => { });
+    if (!this.primed) {
+      try { const b = this.ctx.createBuffer(1, 1, 22050), s = this.ctx.createBufferSource(); s.buffer = b; s.connect(this.ctx.destination); s.start(0); } catch (e) { }
+      if (store.get('soundSilent', true)) { try { const a = new Audio(SILENT_WAV); a.setAttribute('playsinline', ''); a.volume = .01; a.play().then(() => { this.primed = true; }).catch(() => { }); } catch (e) { } }
+      else if (this.ctx.state === 'running') this.primed = true;
+    }
   },
   knock(t0, freq, vol, dur) {
     const c = this.ctx, n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
@@ -1331,8 +1453,12 @@ const sfx = {
     if (!this.on) return;
     this.unlock();
     const c = this.ctx;
-    if (!c || c.state !== 'running') return;
-    const t = c.currentTime + .005;
+    if (!c) return;
+    if (c.state === 'running') this.render(kind);
+    else c.resume().then(() => { if (c.state === 'running') this.render(kind); }).catch(() => { });
+  },
+  render(kind) {
+    const c = this.ctx, t = c.currentTime + .005;
     try {
       if (kind === 'move') this.knock(t, 1500, .6, .055);
       else if (kind === 'capture') { this.knock(t, 2100, .85, .06); this.knock(t + .045, 1150, .55, .06); }
@@ -1345,7 +1471,8 @@ const sfx = {
     } catch (e) { }
   }
 };
-['pointerdown', 'touchend'].forEach(ev => document.addEventListener(ev, () => sfx.unlock(), { capture: true, passive: true }));
+['pointerup', 'touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => sfx.unlock(), { capture: true, passive: true }));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && sfx.ctx && sfx.ctx.state !== 'running') sfx.ctx.resume().catch(() => { }); });
 // Art des Geräuschs für einen Zug (vor dem Ziehen aufrufen)
 function moveKind(chess, uci) {
   const m = chess.moveFromUci(uci);
@@ -1988,7 +2115,7 @@ function updateMoveStats(rec, an, c) {
   c = c || rec.userColor;
   if (!c || !rec || !rec.id || String(rec.id).startsWith('legend:')) return;
   const ms = store.get('mstats', { games: {} });
-  ms.games[rec.id] = { c: an.counts[c] || {}, acc: an.acc[c], n: an.moves.filter(x => x.mover === c).length, date: rec.date || Date.now(), win: !!rec.win, opp: rec.opp || '', site: rec.site || '', tc: rec.timeClass || '' };
+  ms.games[rec.id] = { c: an.counts[c] || {}, acc: an.acc[c], n: an.moves.filter(x => x.mover === c).length, date: rec.date || Date.now(), win: !!rec.win, res: resultFor(rec, c), opp: rec.opp || '', site: rec.site || '', tc: rec.timeClass || '' };
   const ids = Object.keys(ms.games);
   if (ids.length > 800) ids.sort((a, b) => ms.games[a].date - ms.games[b].date).slice(0, ids.length - 800).forEach(k => delete ms.games[k]);
   store.set('mstats', ms);
@@ -2168,16 +2295,34 @@ const settings = {
   set legalDots(v) { store.set('legalDots', !!v); }
 };
 
-// Geschätzte Spielstärke aus der Präzision (Lichess-Formel, Stockfish im Browser).
-// Spielerische Schätzung – eine einzelne Partie sagt nur begrenzt etwas aus.
-const ELO_PTS = [[0, 100], [40, 300], [50, 450], [60, 650], [65, 800], [70, 1000], [75, 1250], [80, 1500], [85, 1800], [88, 2000], [91, 2250], [94, 2500], [97, 2750], [99, 2900], [100, 3000]];
-function estElo(acc, moves) {
+// Spielbewertung pro Partie (nur aus dieser Partie): Präzision + Partielänge + grobe Fehler beim Verlieren.
+// Kalibriert an Vergleichen mit Chess.com-Spielbewertungen; eine Schätzung, kein offizieller Wert.
+const ELO_CURVE = [[0, 100], [55, 100], [70, 350], [79, 650], [88, 875], [97, 1100], [100, 1200]];
+function eloCurve(acc) {
   if (acc == null || isNaN(acc)) return null;
-  let e = 3000;
-  for (let i = 1; i < ELO_PTS.length; i++) if (acc <= ELO_PTS[i][0]) { const [a0, e0] = ELO_PTS[i - 1], [a1, e1] = ELO_PTS[i]; e = e0 + (e1 - e0) * (acc - a0) / (a1 - a0); break; }
-  if (moves != null && moves < 20) e = 1200 + (e - 1200) * (.5 + moves / 40);
-  return Math.round(e / 25) * 25;
+  for (let i = 1; i < ELO_CURVE.length; i++) if (acc <= ELO_CURVE[i][0]) { const [a0, e0] = ELO_CURVE[i - 1], [a1, e1] = ELO_CURVE[i]; return e0 + (e1 - e0) * (acc - a0) / (a1 - a0); }
+  return 1200;
 }
+function resultFor(rec, c) {
+  const r = rec && rec.result;
+  if (r === '1/2-1/2') return 'draw';
+  if (r === '1-0') return c === 'w' ? 'win' : 'loss';
+  if (r === '0-1') return c === 'b' ? 'win' : 'loss';
+  return null;
+}
+function eloFromParts(acc, n, cnt, res) {
+  let e = eloCurve(acc);
+  if (e == null) return null;
+  if (acc > 90 && n > 30) e += Math.pow(acc - 90, 1.5) * 25 * Math.min(1, (n - 30) / 30);
+  cnt = cnt || {};
+  const pen = 400 * (cnt.patzer || 0) + 150 * (cnt.fehler || 0);
+  if (res === 'loss') e -= pen; else if (res === 'draw') e -= pen / 2;
+  return Math.max(100, Math.round(e / 50) * 50);
+}
+function gameElo(an, c, rec) { return an && an.acc[c] != null ? eloFromParts(an.acc[c], ownMoves(an, c), an.counts[c], resultFor(rec, c)) : null; }
+// Plattform-Präzision (Chess.com/Lichess) liegt im Schnitt etwa 8 Punkte unter unserer
+const eloFromPlatformAcc = acc => acc == null ? null : Math.max(100, Math.round(eloCurve(Math.min(100, +acc + 8)) / 50) * 50);
+const estElo = acc => { const e = eloCurve(acc); return e == null ? null : Math.max(100, Math.round(e / 50) * 50); };
 const ownMoves = (an, c) => an ? an.moves.filter(x => x.mover === c).length : 0;
 
 // ===== Aktuelle Ratings von Chess.com und Lichess =====
@@ -2309,6 +2454,7 @@ function recOk(r, o, since) {
   if (o.color && o.color !== 'all' && r.userColor !== o.color) return false;
   if (o.res === 'wins' && !r.win) return false;
   if (o.res === 'losses' && (r.win || r.result === '1/2-1/2')) return false;
+  if (o.opp && !String(r.opp || '').toLowerCase().includes(String(o.opp).toLowerCase())) return false;
   return true;
 }
 // Partien laden – mit Filtern; onProgress(text, anteil)
@@ -2340,7 +2486,7 @@ async function fetchGames(p, o, onProgress) {
       if (since) params.since = String(since);
       if (o.tc !== 'all') params.perfType = TC_GROUP[o.tc].filter(x => x !== 'daily').join(',');
       if (o.color !== 'all') params.color = o.color === 'w' ? 'white' : 'black';
-      if (o.res === 'all' && isFinite(n)) params.max = String(n);
+      if (o.res === 'all' && !o.opp && isFinite(n)) params.max = String(n);
       let cnt = 0, seen = 0;
       await liStream(p.lichess, params, r => {
         seen++;
@@ -2547,7 +2693,8 @@ function coachSetup() {
     <p class="grp">Deine Farbe</p>
     <div class="seg" id="col"><button data-c="w" class="${color === 'w' ? 'on' : ''}">Weiß</button><button data-c="r" class="${color === 'r' ? 'on' : ''}">Zufall</button><button data-c="b" class="${color === 'b' ? 'on' : ''}">Schwarz</button></div>
     <div class="row" style="margin-top:14px"><button class="btn pri" id="go">Los geht’s</button></div>`;
-    $('#dots', m).onclick = e => { const v = !settings.legalDots; settings.legalDots = v; e.currentTarget.classList.toggle('on', v); };
+    $('#sndS', m).onclick = e => { const v = !store.get('soundSilent', true); store.set('soundSilent', v); e.currentTarget.classList.toggle('on', v); sfx.session(); sfx.primed = false; sfx.play('move'); };
+  $('#dots', m).onclick = e => { const v = !settings.legalDots; settings.legalDots = v; e.currentTarget.classList.toggle('on', v); };
     $('#elo', m).oninput = e => { elo = +e.target.value; $('#eloV', m).textContent = elo; };
     $$('#col button', m).forEach(b => b.onclick = () => { color = b.dataset.c; draw(); });
     $('#go', m).onclick = () => { const bot = Object.assign(makeEloBot(elo, 'Coach Ella'), { icon: 'q', bg: '#9fd3b4' }); nav.go(playGame, { bot, color, undo: true, coach: true, title: 'Coach-Partie' }); };
@@ -2851,8 +2998,8 @@ function analyseHome(tab) {
   const tc = $('#tc', m);
   if (tab === 'app') {
     const gs = store.get('games', []);
-    tc.innerHTML = gs.length ? `<div class="list" style="margin-top:12px">${gs.map((g, i) => gameItem(g, i)).join('')}</div>` : '<p class="empty">Noch keine Partien in der App gespielt.</p>';
-    $$('.item', tc).forEach(el => el.onclick = () => nav.go(analysisView, gs[+el.dataset.i]));
+    tc.innerHTML = gs.length ? `${searchBox('Gegner suchen …')}<div id="gl"></div>` : '<p class="empty">Noch keine Partien in der App gespielt.</p>';
+    if (gs.length) bindGameList(tc, gs, null);
   } else if (tab === 'pgn') {
     tc.innerHTML = `<label class="f" for="pgn">PGN der Partie</label><textarea id="pgn" placeholder="1. e4 e5 2. Nf3 Nc6 …"></textarea><p class="muted small">Tipp: In der Chess.com-App unter „Teilen → PGN“ kopieren. Mit dem iPhone-Kurzbefehl aus dem Profil geht das mit einem Tipp.</p><div class="row"><button class="btn pri" id="go">Analysieren</button></div>`;
     $('#go', tc).onclick = () => {
@@ -2882,17 +3029,49 @@ function analyseHome(tab) {
       const { games, errs } = await fetchGames(p, opt, t => { const e = $('#gl .empty', tc); if (e) e.textContent = t; });
       if (!document.body.contains(gl)) return;
       store.set('recentCache', games.concat(store.get('recentCache', []).filter(x => !games.some(y => y.id === x.id))).slice(0, 150));
-      gl.innerHTML = (errs.length ? `<p class="muted small">${esc(errs.join(' '))}</p>` : '') + (games.length ? `<div class="list" style="margin-top:12px">${games.map((g, i) => gameItem(g, i)).join('')}</div>` : '<p class="empty">Keine Partien gefunden. Ändere den Filter.</p>');
-      $$('.item', gl).forEach(el => el.onclick = () => nav.go(analysisView, games[+el.dataset.i]));
+      gl.innerHTML = (errs.length ? `<p class="muted small">${esc(errs.join(' '))}</p>` : '') + (games.length ? `${searchBox('Name suchen, z. B. dein Gegner …')}<div id="gl2"></div>` : '<p class="empty">Keine Partien gefunden. Ändere den Filter.</p>');
+      if (games.length) bindGameList(gl, games, async q => {
+        const box = $('#more', gl);
+        box.innerHTML = '<div class="progress"><i id="mpg"></i></div><p class="muted small" id="mpt">Suche in all deinen Partien …</p>';
+        const r = await fetchGames(p, Object.assign({}, LOAD_DEF, { n: 50, period: 'all', opp: q }), (t, f) => { const a = $('#mpt', gl), b = $('#mpg', gl); if (a) a.textContent = t; if (b) b.style.width = Math.round(f * 100) + '%'; });
+        if (!document.body.contains(gl)) return;
+        store.set('recentCache', r.games.concat(store.get('recentCache', []).filter(x => !r.games.some(y => y.id === x.id))).slice(0, 150));
+        return r.games;
+      });
     });
   }
+}
+// Suchfeld + gefilterte Partienliste (optional: ältere Partien gegen den gesuchten Namen nachladen)
+const searchBox = ph => `<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="${esc(ph)}" autocomplete="off" autocapitalize="none" spellcheck="false"></div>`;
+function bindGameList(root, games, loadMore) {
+  let list = games;
+  const out = $('#gl2', root) || $('#gl', root);
+  const draw = () => {
+    const q = $('#q', root).value.trim().toLowerCase();
+    const shown = q ? list.filter(g => [g.white, g.black, g.opp].some(x => String(x || '').toLowerCase().includes(q))) : list;
+    out.innerHTML = (shown.length ? `<div class="list" style="margin-top:10px">${shown.map((g, i) => gameItem(g, i)).join('')}</div>` : `<p class="empty">Keine Partie mit „${esc(q)}“ in dieser Liste.</p>`) +
+      (q && loadMore ? `<div id="more" style="margin-top:10px"><button class="btn" id="lm" style="width:100%">Alle Partien gegen „${esc(q)}“ suchen</button></div>` : '');
+    $$('.item', out).forEach(el => el.onclick = () => nav.go(analysisView, shown[+el.dataset.i]));
+    if ($('#lm', out)) $('#lm', out).onclick = async () => {
+      const more = await loadMore(q);
+      if (!more) return;
+      list = more.concat(list.filter(g => !more.some(x => x.id === g.id))).sort((a, b) => b.date - a.date);
+      draw();
+      toast(more.length ? `${more.length} Partien gegen „${q}“ gefunden.` : `Keine Partien gegen „${q}“ gefunden.`);
+    };
+  };
+  let t = 0;
+  $('#q', root).oninput = () => { clearTimeout(t); t = setTimeout(draw, 150); };
+  draw();
 }
 function hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
 function gameItem(g, i) {
   const res = g.result === '1/2-1/2' ? 'Remis' : g.win ? 'Sieg' : g.userColor ? 'Niederlage' : g.result;
   const an = store.get('anIdx', []).includes(g.id) ? analysisCache(g.id) : null;
   const acc = an && g.userColor ? an.acc[g.userColor] : null;
-  return `<button class="item gitem ${g.userColor ? (g.win ? 'win' : g.result === '1/2-1/2' ? 'draw' : 'loss') : ''}" data-i="${i}"><div><b>${esc(g.white)} – ${esc(g.black)}</b><small>${esc(g.site || '')} · ${fmtDate(g.date)}${g.timeClass ? ' · ' + esc(RT_NAMES[g.timeClass] || g.timeClass) : ''}${acc != null ? ` · <b class="accmini">${acc.toFixed(1)} % · ≈${estElo(acc, ownMoves(an, g.userColor))}</b>` : ''}</small></div><span class="right res">${esc(res)}</span></button>`;
+  const me = g.userColor === 'b' ? g.black : g.white, op = g.userColor === 'b' ? g.white : g.black;
+  const names = g.userColor ? `<span class="dotc ${g.userColor}"></span>${esc(me)} – ${esc(op)}` : `${esc(g.white)} – ${esc(g.black)}`;
+  return `<button class="item gitem ${g.userColor ? (g.win ? 'win' : g.result === '1/2-1/2' ? 'draw' : 'loss') : ''}" data-i="${i}"><div><b class="gnames">${names}</b><small>${esc(g.site || '')} · ${fmtDate(g.date)}${g.timeClass ? ' · ' + esc(RT_NAMES[g.timeClass] || g.timeClass) : ''}${g.oppElo ? ' · Gegner ' + g.oppElo : ''}${acc != null ? ` · <b class="accmini">${acc.toFixed(1)} % · ≈${gameElo(an, g.userColor, g)}</b>` : ''}</small></div><span class="right res">${esc(res)}</span></button>`;
 }
 
 // ===== Analyse: Ansicht =====
@@ -2912,7 +3091,7 @@ function bestMoment(an, g, c) {
 }
 function verdictHTML(rec, an, g) {
   const c = rec.userColor || 'w';
-  const acc = an.acc[c], elo = estElo(acc, ownMoves(an, c));
+  const acc = an.acc[c], elo = gameElo(an, c, rec);
   const cnt = an.counts[c] || {};
   const top = ['genial', 'brillant', 'stark', 'bester'].reduce((a, k) => a + (cnt[k] || 0), 0);
   const best = bestMoment(an, g, c);
@@ -2925,7 +3104,7 @@ function verdictHTML(rec, an, g) {
   else if (best) msg = `Dein bester Moment: <b>${esc(best.label)}</b> (${CLS[best.cls].name}).`;
   else msg = 'Jede Partie macht dich besser – schau dir die markierten Züge an.';
   return `<div class="verdict"><div class="vh">${rec.userColor ? 'Deine Partie' : 'Weiß'} · ${rec.userColor ? (rec.win ? 'Sieg' : rec.result === '1/2-1/2' ? 'Remis' : 'Niederlage') : ''}</div>
-    <div class="vrow"><div><b class="num">${acc != null ? acc.toFixed(1) : '–'}<small>%</small></b><span>Präzision</span></div><div><b class="num">${elo ? '≈' + elo : '–'}</b><span>gespielt wie</span></div><div><b class="num">${top}</b><span>Top-Züge</span></div></div>
+    <div class="vrow"><div><b class="num">${acc != null ? acc.toFixed(1) : '–'}<small>%</small></b><span>Präzision</span></div><div><b class="num">${elo ? '≈' + elo : '–'}</b><span>Spielbewertung</span></div><div><b class="num">${top}</b><span>Top-Züge</span></div></div>
     <p>${msg}</p>${best ? `<button class="linkbtn" data-best="${best.ply}">Zum besten Moment ›</button>` : ''}</div>`;
 }
 const mateOf = t => { const m = /([+-])M(\d+)/.exec(t || ''); return m ? { side: m[1] === '+' ? 'w' : 'b', n: +m[2] } : null; };
@@ -2968,18 +3147,18 @@ function analysisView(rec, startPly) {
     const sides = flip ? ['w', 'b'] : ['b', 'w'];
     [['#sTop', sides[0]], ['#sBot', sides[1]]].forEach(([sel, c]) => {
       const name = c === 'w' ? rec.white : rec.black;
-      const acc = an ? an.acc[c] : null, elo = acc != null ? estElo(acc, ownMoves(an, c)) : null;
+      const acc = an ? an.acc[c] : null, elo = acc != null ? gameElo(an, c, rec) : null;
       $(sel, m).innerHTML = `<span class="dotc ${c}"></span><b>${esc(name)}${rec.userColor === c ? ' <span class="you">Du</span>' : ''}</b>${acc != null ? `<span class="accpill">${acc.toFixed(1)}<small>%</small></span>` : ''}${elo ? `<span class="accpill elo">≈${elo}</span>` : ''}`;
     });
     $('#ebar', m).classList.toggle('fl', flip);
     const side = c => {
       const me = rec.userColor === c;
-      let acc = an ? an.acc[c] : null;
-      if (acc == null && me && rec.acc != null) acc = +rec.acc;
-      const elo = acc != null ? estElo(acc, an ? ownMoves(an, c) : 30) : null;
+      let acc = an ? an.acc[c] : null, elo = an ? gameElo(an, c, rec) : null;
+      if (acc == null && me && rec.acc != null) { acc = +rec.acc; elo = eloFromPlatformAcc(acc); }
       return `<div class="sc ${me ? 'me' : ''}"><div class="scn"><span class="dotc ${c}"></span><b>${esc(c === 'w' ? rec.white : rec.black)}</b></div><div class="scv">${acc != null ? `<span class="num">${acc.toFixed(1)}<small>%</small></span>` : '<span class="muted">–</span>'}<span class="elo num">${elo ? '≈' + elo : ''}</span></div></div>`;
     };
-    $('#score', m).innerHTML = `${side('w')}${side('b')}<div class="sclab"><span>Präzision</span><span>geschätzte Elo</span></div>${an ? '' : `<div class="schint">${rec.acc != null && rec.userColor ? 'Deine Präzision laut ' + esc(rec.site) + '. ' : ''}Starte unten die Analyse für beide Spieler.</div>`}`;
+    const order = rec.userColor === 'b' ? ['b', 'w'] : ['w', 'b'];
+    $('#score', m).innerHTML = `${side(order[0])}${side(order[1])}<div class="sclab"><span>Präzision</span><span>Spielbewertung</span></div>${an ? '' : `<div class="schint">${rec.acc != null && rec.userColor ? 'Deine Präzision laut ' + esc(rec.site) + '. ' : ''}Starte unten die Analyse für beide Spieler.</div>`}`;
   };
   const varInfo = () => {
     const c = vr.chess, st = c.status();
@@ -3232,8 +3411,8 @@ function bestScreen(tab, sort, filt) {
       const bestG = accs.slice().sort((a, b) => b.acc - a.acc)[0];
       const rt = (store.get('ratings', null) || {}).data;
       tc.innerHTML = `<div id="rts">${ratingCards(rt) ? `<div class="card"><h2>Deine aktuellen Ratings</h2>${ratingCards(rt)}</div>` : ''}</div>
-        <div class="stat3" style="margin-top:12px"><div><b class="num">${gs.length}</b><small>Partien analysiert</small></div><div><b class="num">${avgAcc != null ? avgAcc.toFixed(1) + ' %' : '–'}</b><small>Ø Präzision</small></div><div><b class="num">${accs.length ? '≈' + Math.round(accs.reduce((a, x) => a + estElo(x.acc, x.n), 0) / accs.length / 25) * 25 : '–'}</b><small>Ø gespielt wie</small></div></div>
-        ${bestG ? `<div class="bubble good" style="margin-top:12px"><div class="av">${icoPiece('k', 1)}</div><div><p><b>Deine präziseste Partie:</b> ${bestG.acc.toFixed(1)} % gegen ${esc(bestG.opp || '?')} (${fmtDate(bestG.date)}) – gespielt wie ≈${estElo(bestG.acc, bestG.n)}.</p></div></div>` : ''}
+        <div class="stat3" style="margin-top:12px"><div><b class="num">${gs.length}</b><small>Partien analysiert</small></div><div><b class="num">${avgAcc != null ? avgAcc.toFixed(1) + ' %' : '–'}</b><small>Ø Präzision</small></div><div><b class="num">${accs.length ? '≈' + Math.round(accs.reduce((a, x) => a + eloFromParts(x.acc, x.n, x.c, x.res || (x.win ? 'win' : null)), 0) / accs.length / 50) * 50 : '–'}</b><small>Ø Spielbewertung</small></div></div>
+        ${bestG ? `<div class="bubble good" style="margin-top:12px"><div class="av">${icoPiece('k', 1)}</div><div><p><b>Deine präziseste Partie:</b> ${bestG.acc.toFixed(1)} % gegen ${esc(bestG.opp || '?')} (${fmtDate(bestG.date)}) – Spielbewertung ≈${eloFromParts(bestG.acc, bestG.n, bestG.c, bestG.res || (bestG.win ? 'win' : null))}.</p></div></div>` : ''}
         <p class="grp">Alle deine Züge</p>
         ${moves ? `<div class="card clsbars">${CLS_ORDER.map(k => { const n = tot[k] || 0, pc = moves ? n / moves * 100 : 0; return `<div class="cb"><span class="sym cls-${k}">${CLS[k].sym}</span><span class="cbn">${CLS[k].name}</span><span class="cbbar"><i style="width:${Math.max(pc, n ? 1.5 : 0)}%;background:var(--c-${k})"></i></span><b class="num">${n}</b></div>`; }).join('')}<p class="muted small" style="margin:10px 0 0">${moves} eigene Züge aus ${gs.length} Partien. Brillante und geniale Züge kannst du unter „Momente“ nachspielen.</p></div>` : '<p class="empty">Noch keine Partien analysiert. Analysiere eine Partie oder lass unten mehrere durchsuchen.</p>'}
         ${scanCard}`;
@@ -3588,6 +3767,7 @@ function profileScreen() {
     <div class="row" style="margin-top:14px"><button class="btn pri" id="sv">Speichern</button></div></div>
     <div id="rts"></div>
     <div class="card"><h2>Einstellungen</h2><div class="tog"><div><b>Töne</b><div class="muted small">Zug, Schlagen, Schach, Matt und Erfolge</div></div><button class="sw ${store.get('sound', true) ? 'on' : ''}" id="snd" aria-label="Töne"></button></div>
+      <div class="tog"><div><b>Töne auch im Lautlos-Modus</b><div class="muted small">Spielt die Töne auch, wenn der Lautlos-Schalter am iPhone an ist. Kann Musik aus anderen Apps kurz unterbrechen.</div></div><button class="sw ${store.get('soundSilent', true) ? 'on' : ''}" id="sndS" aria-label="Töne auch im Lautlos-Modus"></button></div>
       <div class="tog"><div><b>Legale Züge anzeigen</b><div class="muted small">Punkte zeigen, wohin eine angetippte Figur ziehen kann. Gilt überall in der App außer beim Nachspielen.</div></div><button class="sw ${settings.legalDots ? 'on' : ''}" id="dots" aria-label="Legale Züge anzeigen"></button></div></div>
     <div class="card"><h2>Elo</h2><p style="margin:0">${p.elo ? `Aktuell <b class="num">${p.elo}</b>` : 'Noch nicht getestet.'}</p>${(p.eloHist || []).length ? `<p class="muted small" style="margin:6px 0 0">${p.eloHist.slice(-6).map(h => fmtDate(h.date) + ': ' + h.elo).join(' · ')}</p>` : ''}<div class="row" style="margin-top:10px"><button class="btn" id="et">Elo-Test</button></div></div>
     <div class="card"><h2>Als App installieren</h2><p class="muted" style="margin:0">In Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>. Danach startet ${esc(APP_NAME)} mit eigenem Symbol im Vollbild.</p></div>
@@ -3604,6 +3784,7 @@ function profileScreen() {
     saveProfile(pp); toast('Gespeichert');
   };
   $('#et', m).onclick = () => nav.go(eloTest);
+  $('#sndS', m).onclick = e => { const v = !store.get('soundSilent', true); store.set('soundSilent', v); e.currentTarget.classList.toggle('on', v); sfx.session(); sfx.primed = false; sfx.play('move'); };
   $('#dots', m).onclick = e => { const v = !settings.legalDots; settings.legalDots = v; e.currentTarget.classList.toggle('on', v); toast(v ? 'Legale Züge werden angezeigt' : 'Legale Züge ausgeblendet'); };
   const showRt = d => { const h = ratingCards(d); const el = $('#rts', m); if (el) el.innerHTML = h ? `<div class="card"><h2>Deine aktuellen Ratings</h2>${h}</div>` : ''; };
   showRt((store.get('ratings', null) || {}).data);
@@ -4456,105 +4637,347 @@ async function rewindGames(p, year, onProgress) {
   }
   return { games: out.filter(g => g.userColor), online };
 }
+// ===== Rewind: Auswertung =====
+const fmtDay = ms => new Date(ms).toLocaleDateString('de-DE', { day: 'numeric', month: 'short', year: 'numeric' });
+function gameTerm(r, toks) {
+  if (r.result === '1/2-1/2') return 'draw';
+  if (toks && toks.length && /#$/.test(toks[toks.length - 1])) return 'mate';
+  const t = (pgnTag(r.pgn, 'Termination') || '').toLowerCase();
+  if (/checkmate/.test(t)) return 'mate';
+  if (/resign/.test(t)) return 'resign';
+  if (/on time|time forfeit|timeout/.test(t)) return 'time';
+  if (/abandon/.test(t)) return 'other';
+  if (t === 'normal') return 'resign';
+  return 'other';
+}
+// Fakten aus der Zugliste (ohne Brett): Schlagzüge je Figur, Matt, Rochade
+function gameFacts(r) {
+  const s = sanTokens(r.pgn);
+  const f = { n: Math.ceil(s.length / 2), caps: { p: 0, n: 0, b: 0, r: 0, q: 0, k: 0 }, mateBy: null, castle: null, castleMove: null };
+  for (let i = r.userColor === 'w' ? 0 : 1; i < s.length; i += 2) {
+    const m = s[i].replace(/^0/, 'O');
+    const cs = /^O-O-O/.test(m) ? 'q' : /^O-O/.test(m) ? 'k' : null;
+    if (cs && !f.castle) { f.castle = cs; f.castleMove = Math.floor(i / 2) + 1; }
+    const pc = cs ? 'k' : /^[NBRQK]/.test(m) ? m[0].toLowerCase() : 'p';
+    if (m.includes('x')) f.caps[pc]++;
+    if (m.endsWith('#')) f.mateBy = pc;
+  }
+  f.term = gameTerm(r, s);
+  return f;
+}
+// Mattbild der Schlussstellung erkennen (seltenere Bilder = höhere Punktzahl)
+function mateKind(r) {
+  let g; try { g = L.parsePGN(r.pgn); } catch (e) { return null; }
+  if (!g.ucis.length) return null;
+  const c = new L.Chess(g.fens[g.fens.length - 1]);
+  if (c.status() !== 'checkmate') return null;
+  const san = g.sans[g.sans.length - 1], uci = g.ucis[g.ucis.length - 1];
+  const side = c.turn, ks = side === 1 ? c.kw : c.kb;
+  const to = L.sqFrom(uci.slice(2, 4)), from = L.sqFrom(uci.slice(0, 2));
+  const mp = Math.abs(c.b[to]);
+  const atk = L.attackersOf(c.b, ks, -side);
+  const around = [-17, -16, -15, -1, 1, 15, 16, 17].map(d => ks + d).filter(q => !(q & 0x88));
+  const own = q => c.b[q] && (c.b[q] > 0) === (side > 0);
+  const kr = ks >> 4, kf = ks & 7, back = side === 1 ? 0 : 7, fwd = side === 1 ? 16 : -16;
+  const dist = (a, b) => Math.max(Math.abs((a & 7) - (b & 7)), Math.abs((a >> 4) - (b >> 4)));
+  let k;
+  if (/^O-O/.test(san)) k = ['castle', 'Matt mit Rochade', 100];
+  else if (/=/.test(san)) k = ['promo', 'Matt durch Umwandlung', 92];
+  else if (mp === L.N && around.every(own)) k = ['smother', 'Ersticktes Matt', 88];
+  else if (atk.length >= 2) k = ['double', 'Doppelschach-Matt', 82];
+  else if (!atk.includes(to)) k = ['disc', 'Abzugsmatt', 78];
+  else if (mp === L.R && (kf === 0 || kf === 7) && (kr === 0 || kr === 7) && dist(to, ks) === 1 && L.attackersOf(c.b, to, -side).some(q => Math.abs(c.b[q]) === L.N)) k = ['arab', 'Arabisches Matt', 74];
+  else if (mp === L.B && (() => { let nb = 0; for (let q = 0; q < 128; q++) { if (q & 0x88) { q += 7; continue; } if (c.b[q] === -side * L.B) nb++; } return nb >= 2; })() && around.some(q => !own(q) && L.attackersOf(c.b, q, -side).some(a => Math.abs(c.b[a]) === L.B && a !== to))) k = ['bishops', 'Matt mit dem Läuferpaar', 68];
+  else if (mp === L.P) k = ['pawn', 'Bauernmatt', 64];
+  else if (mp === L.N) k = ['knight', 'Springermatt', 58];
+  else if ((mp === L.R || mp === L.Q) && kr === back && (to >> 4) === kr && [-1, 0, 1].map(d => ks + fwd + d).filter(q => !(q & 0x88)).filter(own).length >= 2) k = ['back', 'Grundreihenmatt', 52];
+  else if (mp === L.B) k = ['bishop', 'Läufermatt', 46];
+  else if (mp === L.Q && dist(to, ks) === 1) k = ['kiss', 'Damenkuss-Matt', 30];
+  else if (mp === L.R) k = ['rook', 'Turmmatt', 36];
+  else k = ['queen', 'Damenmatt', 22];
+  return { key: k[0], name: k[1], score: k[2], fen: c.fen(), last: { from, to }, label: moveLabel(g, g.sans.length - 1), r };
+}
 function rewindStats(games, year) {
   const g = games.slice().sort((a, b) => a.date - b.date);
   const n = g.length, w = g.filter(x => x.win).length, d = g.filter(x => x.result === '1/2-1/2').length, l = n - w - d;
+  const pts = x => x.win ? 1 : x.result === '1/2-1/2' ? .5 : 0;
   const secs = g.reduce((a, x) => a + gameDuration(x), 0);
-  const mon = new Array(12).fill(0), hrs = new Array(24).fill(0), wd = new Array(7).fill(0);
-  g.forEach(x => { const t = new Date(x.date); mon[t.getMonth()]++; hrs[t.getHours()]++; wd[t.getDay()]++; });
-  const argmax = a => a.indexOf(Math.max(...a));
+  const facts = new Map(g.map(x => [x, gameFacts(x)]));
+  // Kalender: Partien pro Tag
+  const days = {}; g.forEach(x => { const k = new Date(x.date).toDateString(); days[k] = (days[k] || 0) + 1; });
+  const topDay = Object.entries(days).sort((a, b) => b[1] - a[1])[0];
+  // Tageszeit (6 Abschnitte à 4 Stunden)
+  const tod = [0, 1, 2, 3, 4, 5].map(i => ({ i, n: 0, p: 0 }));
+  g.forEach(x => { const b = tod[Math.floor(new Date(x.date).getHours() / 4)]; b.n++; b.p += pts(x); });
+  const todOk = tod.filter(b => b.n >= 5);
+  const todBest = todOk.slice().sort((a, b) => b.p / b.n - a.p / a.n)[0];
+  // Wie Partien enden
+  const end = { win: { mate: 0, resign: 0, time: 0, other: 0 }, loss: { mate: 0, resign: 0, time: 0, other: 0 } };
+  g.forEach(x => { const t = facts.get(x).term; if (t === 'draw') return; const k = x.win ? 'win' : 'loss'; end[k][t in end[k] ? t : 'other']++; });
+  // Schönstes Matt
+  const mates = g.filter(x => x.win && facts.get(x).term === 'mate').map(mateKind).filter(Boolean);
+  const mateCount = {}; mates.forEach(mk => { mateCount[mk.name] = (mateCount[mk.name] || 0) + 1; });
+  const bestMate = mates.sort((a, b) => b.score - a.score || (b.r.oppElo || 0) - (a.r.oppElo || 0))[0] || null;
+  // Wertungsreise in der meistgespielten Zeitkontrolle
+  const combos = {}; g.forEach(x => { if (x.myElo && x.timeClass) { const k = x.site + '|' + x.timeClass; (combos[k] = combos[k] || []).push(x); } });
+  const ckey = Object.keys(combos).sort((a, b) => combos[b].length - combos[a].length)[0];
+  const journey = ckey ? combos[ckey].map(x => ({ t: x.date, e: x.myElo })) : [];
+  const jPeak = journey.reduce((a, x) => (!a || x.e > a.e ? x : a), null);
+  // Größter Sieg
+  const bestWin = g.filter(x => x.win && x.oppElo).sort((a, b) => b.oppElo - a.oppElo)[0] || null;
+  let bestWinPos = null;
+  if (bestWin) { try { const bg = L.parsePGN(bestWin.pgn), k = bg.ucis.length; bestWinPos = { fen: bg.fens[k], last: k ? { from: L.sqFrom(bg.ucis[k - 1].slice(0, 2)), to: L.sqFrom(bg.ucis[k - 1].slice(2, 4)) } : null, term: facts.get(bestWin).term, n: Math.ceil(k / 2) }; } catch (e) { } }
+  // MVP-Figur
+  const caps = { p: 0, n: 0, b: 0, r: 0, q: 0, k: 0 }, mby = { p: 0, n: 0, b: 0, r: 0, q: 0, k: 0 };
+  g.forEach(x => { const f = facts.get(x); for (const k in caps) caps[k] += f.caps[k]; if (x.win && f.mateBy) mby[f.mateBy]++; });
+  const mvp = ['q', 'r', 'b', 'n', 'p'].sort((a, b) => (caps[b] + mby[b] * 4) - (caps[a] + mby[a] * 4))[0];
+  // Rochade (Partien ab 15 eigenen Zügen)
+  const longG = g.filter(x => facts.get(x).n >= 15);
+  const cast = longG.filter(x => facts.get(x).castle), noC = longG.filter(x => !facts.get(x).castle);
+  const cmoves = cast.map(x => facts.get(x).castleMove).sort((a, b) => a - b);
+  const score = arr => arr.length ? Math.round(arr.reduce((a, x) => a + pts(x), 0) / arr.length * 100) : null;
+  // Erzrivale
+  const opp = {}; g.forEach(x => { const k = String(x.opp || '').toLowerCase(); if (!k || k === 'anonym') return; const o = opp[k] || (opp[k] = { name: x.opp, n: 0, w: 0, d: 0, l: 0 }); o.n++; if (x.win) o.w++; else if (x.result === '1/2-1/2') o.d++; else o.l++; });
+  const rival = Object.values(opp).filter(o => o.n >= 3).sort((a, b) => b.n - a.n)[0] || null;
+  // Genauigkeit (Plattform oder ChessWall-Analyse)
+  const ms = store.get('mstats', { games: {} }).games;
+  const accs = g.map(x => ({ x, a: ms[x.id] && ms[x.id].acc != null ? ms[x.id].acc : x.acc != null ? +x.acc : null })).filter(o => o.a != null && !isNaN(o.a));
+  const avg = arr => arr.length ? arr.reduce((a, o) => a + o.a, 0) / arr.length : null;
+  const accBest = accs.slice().sort((a, b) => b.a - a.a)[0] || null;
+  // Serie
   let streak = 0, best = 0; g.forEach(x => { if (x.win) { streak++; best = Math.max(best, streak); } else streak = 0; });
-  const wins = g.filter(x => x.win);
-  const bestWin = wins.filter(x => x.oppElo).sort((a, b) => b.oppElo - a.oppElo)[0];
-  const shortWin = wins.filter(x => x.n).sort((a, b) => a.n - b.n)[0];
+  // Eröffnung, Tempo, Highlights
   const tcs = {}; g.forEach(x => { if (x.timeClass) tcs[x.timeClass] = (tcs[x.timeClass] || 0) + 1; });
   const favTc = Object.entries(tcs).sort((a, b) => b[1] - a[1])[0];
-  const ops = {}; g.forEach(x => { const f = openingFamily(x).name; const o = ops[f] || (ops[f] = { n: 0, w: 0 }); o.n++; if (x.win) o.w++; });
+  const ops = {}; g.forEach(x => { const f = openingFamily(x); const o = ops[f.name] || (ops[f.name] = { n: 0, p: 0, line: f.line, color: x.userColor }); o.n++; o.p += pts(x); });
   const favOp = Object.entries(ops).filter(([k]) => k !== 'Unbekannt').sort((a, b) => b[1].n - a[1].n)[0];
-  const rated = g.filter(x => x.myElo && (!favTc || x.timeClass === favTc[0]));
-  const eloFrom = rated.length ? rated[0].myElo : null, eloTo = rated.length ? rated[rated.length - 1].myElo : null;
   const since = Date.UTC(year, 0, 1);
   const hl = store.get('highlights', []).filter(h => h.date >= since);
   const genial = hl.filter(h => h.cls === 'genial').length, brill = hl.filter(h => h.cls === 'brillant').length;
   const brillEx = hl.find(h => h.cls === 'brillant'), genialEx = hl.find(h => h.cls === 'genial');
   const style = styleMatch(g);
-  const h = argmax(hrs);
+  const hrsArr = new Array(24).fill(0); g.forEach(x => hrsArr[new Date(x.date).getHours()]++);
+  const h = hrsArr.indexOf(Math.max(...hrsArr));
   const tcName = { bullet: 'Bullet', blitz: 'Blitz', rapid: 'Schnellschach', daily: 'Fernschach', classical: 'Klassisch', correspondence: 'Fernschach', ultraBullet: 'UltraBullet' };
   let persona = 'Der Allrounder', pdesc = 'Du spielst von allem etwas – und das mit Freude.';
   if (favTc && ['bullet', 'blitz', 'ultraBullet'].includes(favTc[0])) { persona = 'Der Blitz-Junkie'; pdesc = 'Schnell denken, schneller ziehen. Deine Uhr hat Angst vor dir.'; }
   else if (favTc && ['rapid', 'classical', 'daily', 'correspondence'].includes(favTc[0])) { persona = 'Der Stratege'; pdesc = 'Du nimmst dir Zeit und baust deine Partien wie ein Architekt.'; }
   if (h >= 22 || h <= 3) { persona = 'Die Nachteule'; pdesc = 'Wenn alle schlafen, ziehst du die Figuren.'; }
+  if (end.win.mate >= Math.max(10, w * .45)) { persona = 'Der Vollstrecker'; pdesc = 'Du gewinnst nicht nur – du setzt matt.'; }
   if (genial + brill >= 3) { persona = 'Der Künstler'; pdesc = 'Opfer, Brillanz, Genie – deine Partien sind Kunstwerke.'; }
-  return { year, n, w, d, l, hours: secs / 3600, busyMonth: MONTHS[argmax(mon)], busyMonthN: Math.max(...mon), hour: h, weekday: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'][argmax(wd)], streak: best, bestWin, shortWin, favTc: favTc ? (tcName[favTc[0]] || favTc[0]) : null, favTcN: favTc ? favTc[1] : 0, favOp, eloFrom, eloTo, genial, brill, brillEx, genialEx, style, persona, pdesc };
+  return {
+    year, n, w, d, l, first: g.length ? g[0].date : null, hours: secs / 3600, days, daysPlayed: Object.keys(days).length, topDay,
+    tod, todBest, end, bestMate, mateCount, mates: mates.length, journey, jPeak, jTc: ckey ? ckey.split('|') : null,
+    bestWin, bestWinPos, caps, mby, mvp, castPct: longG.length ? Math.round(cast.length / longG.length * 100) : null, castK: cast.filter(x => facts.get(x).castle === 'k').length, castQ: cast.filter(x => facts.get(x).castle === 'q').length,
+    castMove: cmoves.length ? cmoves[Math.floor(cmoves.length / 2)] : null, castScore: score(cast), noCastScore: score(noC), longN: longG.length,
+    rival, acc: avg(accs), accW: avg(accs.filter(o => o.x.userColor === 'w')), accB: avg(accs.filter(o => o.x.userColor === 'b')), accN: accs.length, accBest,
+    streak: best, favTc: favTc ? (tcName[favTc[0]] || favTc[0]) : null, favOp, genial, brill, brillEx, genialEx, style, persona, pdesc, tcName
+  };
+}
+// Kleine Rätsel, während das Rewind lädt (ohne Engine, damit die Analyse nicht stockt)
+function waitPuzzleSet() {
+  const list = PUZZLES.map(p => ({ fen: p.fen, mate: p.mate, line: p.line, theme: p.theme }));
+  for (const l of LEGENDS) {
+    try { const g = L.parsePGN((l.fen ? `[FEN "${l.fen}"] [SetUp "1"] ` : '') + l.pgn); const k = g.sans.length - 1; if (k >= 0 && /#$/.test(g.sans[k])) list.push({ fen: g.fens[k], mate: 1, theme: l.title }); } catch (e) { }
+  }
+  return list.sort(() => Math.random() - .5);
+}
+function waitPuzzles(el) {
+  const set = waitPuzzleSet();
+  let i = 0, solved = 0, stop = false, board = null, c, left, pz, busy = false;
+  el.innerHTML = `<div class="wp"><div class="wph"><b>Rätsel, während du wartest</b><span class="pill" id="wps">0 gelöst</span></div><p class="small" id="wpt" style="margin:4px 0 8px"></p><div id="wpb"></div><div class="row" style="margin-top:8px"><button class="btn" id="wpn">Anderes Rätsel</button></div></div>`;
+  const say = t => { const e = $('#wpt', el); if (e) e.textContent = t; };
+  const next = () => {
+    if (stop) return;
+    pz = set[i++ % set.length]; c = new L.Chess(pz.fen); left = pz.mate || 1; busy = false;
+    if (!board) board = new BoardView($('#wpb', el), { flipped: c.turn === -1, canMove: () => !busy && !stop, onMove: u => tryIt(u) });
+    else board.flip(c.turn === -1);
+    board.set(c.fen()); board.chess = c;
+    say(`${c.turn === 1 ? 'Weiß' : 'Schwarz'} am Zug · ${pz.mate ? 'Matt in ' + pz.mate : esc(pz.theme) + ' – finde den besten Zug'}`);
+  };
+  function tryIt(u) {
+    const mm = c.moveFromUci(u);
+    if (!mm) return false;
+    const exp = pz.mate ? L.mateSolutions(c.fen(), left) : [pz.line];
+    let ok = exp.includes(u);
+    if (!ok) { c.make(mm); ok = c.status() === 'checkmate'; c.unmake(); }
+    if (!ok) { board.shake(); sfx.play('wrong'); say('Nicht ganz – versuch es nochmal.'); return false; }
+    const kd = moveKind(c, u); c.make(mm); sfx.play(kd);
+    board.set(c.fen(), { last: { from: mm.from, to: mm.to }, animate: true }); board.chess = c;
+    if (c.status() === 'checkmate' || !pz.mate) {
+      solved++; const e = $('#wps', el); if (e) e.textContent = solved + ' gelöst';
+      say(solved % 5 === 0 ? `Stark – schon ${solved} Rätsel gelöst!` : 'Richtig! Das nächste kommt …'); sfx.play('good'); busy = true;
+      setTimeout(next, 1100); return true;
+    }
+    busy = true; left--;
+    setTimeout(() => { if (stop) return; const rep = c.legal()[0]; if (!rep) return next(); const u2 = c.uci(rep); sfx.play(moveKind(c, u2)); c.make(rep); board.set(c.fen(), { last: { from: rep.from, to: rep.to }, animate: true }); board.chess = c; busy = false; say(`Gut! Jetzt Matt in ${left}.`); }, 600);
+    return true;
+  }
+  $('#wpn', el).onclick = () => next();
+  next();
+  return () => { stop = true; };
 }
 function rewindScreen() {
   const year = new Date().getFullYear();
   const m = screen('Chess Rewind ' + year);
   const p = profile();
-  m.innerHTML = `<div class="rw-intro"><div class="rw-badge">${year}</div><h2>Dein Schachjahr<br>in Karten</h2><p>Partien, Stunden, Siege, deine Lieblingseröffnung, deine genialsten Momente – und welcher Schachtyp du bist.</p><div class="rw-opt"><span>Brillante Züge suchen in deinen stärksten Siegen:</span><div class="seg" id="rwn">${[8, 20, 50, 0].map(n => `<button data-n="${n}" class="${store.get('rwScan', 8) === n ? 'on' : ''}">${n || 'Allen'}</button>`).join('')}</div><small id="rweta"></small></div><button class="btn pri" id="go">Rewind starten</button><p class="small" id="pr"></p></div>`;
+  const cache = store.get('rewind.' + year, null);
+  m.innerHTML = `<div class="rw-intro"><div class="rw-badge">${year}</div><h2>Dein Schachjahr<br>in Karten</h2><p>Deine Wertungsreise, dein schönstes Matt, deine MVP-Figur, dein Erzrivale, deine genialsten Momente – und welcher Schachtyp du bist.</p>
+    ${cache ? `<div class="row rw-btns"><button class="btn pri" id="see">Rewind ansehen</button><button class="btn" id="go">Aktualisieren</button></div><p class="small muted" style="margin:8px 0 14px">Stand: ${fmtDate(cache.date)} · ${cache.s.n} Partien. Aktualisieren lädt alles neu.</p>` : ''}
+    <div class="rw-opt"><span>Brillante Züge suchen in deinen stärksten Siegen:</span><div class="seg" id="rwn">${[8, 20, 50, 0].map(n => `<button data-n="${n}" class="${store.get('rwScan', 8) === n ? 'on' : ''}">${n || 'Allen'}</button>`).join('')}</div><small id="rweta"></small></div>
+    ${cache ? '' : '<button class="btn pri" id="go">Rewind starten</button>'}<div id="pr"></div></div>`;
   const eta = () => { const n = store.get('rwScan', 8); $('#rweta', m).textContent = n ? `Dauer: etwa ${fmtDur(n * 20)} – überspringbar.` : 'Dauert je nach Anzahl deiner Siege länger – überspringbar.'; };
   $$('#rwn button', m).forEach(b => b.onclick = () => { store.set('rwScan', +b.dataset.n); $$('#rwn button', m).forEach(x => x.classList.toggle('on', x === b)); eta(); });
   eta();
+  if ($('#see', m)) $('#see', m).onclick = () => showRewind(m, cache.s, cache.online);
   $('#go', m).onclick = async () => {
-    $('#go', m).disabled = true;
-    $('#pr', m).textContent = 'Sammle deine Partien …';
+    const intro = $('.rw-intro', m);
+    intro.innerHTML = `<div class="rw-load"><div class="rw-badge sm">${year}</div><p class="small" id="ldt">Sammle deine Partien …</p><div class="progress"><i id="ldp" style="width:3%"></i></div><button class="linkbtn" id="sk" hidden>Brillanz-Suche überspringen</button></div><div id="wpz"></div>`;
+    const stopPz = waitPuzzles($('#wpz', m));
+    const txt = t => { const e = $('#ldt', m); if (e) e.textContent = t; };
     let res;
-    try { res = await rewindGames(p, year, t => { const e = $('#pr', m); if (e) e.textContent = t; }); }
-    catch (e) { $('#pr', m).textContent = e.message; $('#go', m).disabled = false; return; }
-    if (!res.games.length) { $('#pr', m).textContent = (p.chesscom || p.lichess) ? 'Keine Partien aus diesem Jahr gefunden.' + (res.online ? '' : ' ' + NET_HINT) : 'Trag im Profil deinen Chess.com- oder Lichess-Namen ein – oder spiel ein paar Partien hier in der App.'; $('#go', m).disabled = false; return; }
+    try { res = await rewindGames(p, year, txt); }
+    catch (e) { stopPz(); txt(e.message); return; }
+    if (!res.games.length) { stopPz(); $('#wpz', m).innerHTML = ''; txt((p.chesscom || p.lichess) ? 'Keine Partien aus diesem Jahr gefunden.' + (res.online ? '' : ' ' + NET_HINT) : 'Trag im Profil deinen Chess.com- oder Lichess-Namen ein – oder spiel ein paar Partien hier in der App.'); return; }
     // Brillante Züge suchen: die stärksten Siege des Jahres mit Stockfish prüfen
     const todo = res.games.filter(g => g.win && g.pgn).sort((a, b) => (b.oppElo || 0) - (a.oppElo || 0)).slice(0, store.get('rwScan', 8) || undefined);
     let skip = false;
-    $('#pr', m).innerHTML = '';
-    const box = document.createElement('div');
-    box.innerHTML = `<p class="small" id="bs">Suche brillante Züge in deinen ${todo.length} stärksten Siegen …</p><div class="progress"><i id="bp"></i></div><button class="linkbtn" id="sk">Überspringen</button>`;
-    $('.rw-intro', m).appendChild(box);
-    $('#sk', m).onclick = () => { skip = true; engine.cancel(); };
+    const sk = $('#sk', m); if (sk) { sk.hidden = false; sk.onclick = () => { skip = true; engine.cancel(); }; }
     for (let i = 0; i < todo.length && !skip; i++) {
       const r = todo[i];
-      const bp = $('#bp', m), bs = $('#bs', m);
-      if (bp) bp.style.width = Math.round(i / todo.length * 100) + '%';
-      if (bs) bs.textContent = `Suche brillante Züge · Partie ${i + 1} von ${todo.length} (gegen ${r.opp || '?'})`;
+      const bp = $('#ldp', m); if (bp) bp.style.width = Math.round(5 + i / todo.length * 90) + '%';
+      txt(`${res.games.length} Partien geladen · suche brillante Züge in Sieg ${i + 1} von ${todo.length}`);
       let g; try { g = L.parsePGN(r.pgn); } catch (e) { continue; }
       let an = analysisCache(r.id);
       if (!an) { an = await analyseGame(g, { depth: 8 }); if (!an) break; analysisCache(r.id, an); }
       saveHighlights(r, an, g, r.userColor);
       collectBlunders(r, an, g);
     }
+    stopPz();
     if (!document.body.contains(m)) return;
-    showRewind(m, rewindStats(res.games, year), res.online);
+    txt('Erstelle deine Karten …');
+    const st = rewindStats(res.games, year);
+    try { store.set('rewind.' + year, { s: st, online: res.online, date: Date.now() }); } catch (e) { }
+    showRewind(m, st, res.online);
   };
 }
+// ===== Rewind: Karten =====
+function rwSpark(j) {
+  if (!j || j.length < 3) return '';
+  const W = 120, H = 34, t0 = j[0].t, t1 = j[j.length - 1].t || t0 + 1, lo = Math.min(...j.map(x => x.e)), hi = Math.max(...j.map(x => x.e)) || lo + 1;
+  const pts = j.map(x => `${((x.t - t0) / Math.max(1, t1 - t0) * W).toFixed(1)},${(H - (x.e - lo) / Math.max(1, hi - lo) * H).toFixed(1)}`).join(' ');
+  return `<svg class="rw-spark" viewBox="-2 -3 ${W + 4} ${H + 6}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#ff2e93" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function rwDonut(p) {
+  const r = 15.9, c = 2 * Math.PI * r;
+  return `<svg class="rw-donut" viewBox="0 0 36 36"><circle cx="18" cy="18" r="${r}" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="4"/><circle cx="18" cy="18" r="${r}" fill="none" stroke="#7cc29b" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(c * p / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 18 18)"/><text x="18" y="21" text-anchor="middle" font-size="9" font-weight="800" fill="currentColor">${p}%</text></svg>`;
+}
+function rwPoster(s, pct, hrs) {
+  const tod = s.todBest ? ['Nachts', 'Frühmorgens', 'Vormittags', 'Nachmittags', 'Abends', 'Spätabends'][s.todBest.i] : null;
+  const t = [];
+  t.push(`<div class="pt big"><b class="num">${s.n}</b><span>Partien</span></div>`);
+  t.push(`<div class="pt">${rwDonut(pct)}<span>gewonnen</span></div>`);
+  t.push(`<div class="pt"><b class="num">${hrs}<small>h</small></b><span>am Brett</span></div>`);
+  if (s.jPeak) t.push(`<div class="pt wide spark">${rwSpark(s.journey)}<div><b class="num">${s.jPeak.e}</b><span>Höchstwert · ${esc(s.tcName[s.jTc[1]] || s.jTc[1])}</span></div></div>`);
+  if (s.bestMate) t.push(`<div class="pt ptmate"><div class="ptb">${boardSVG(s.bestMate.fen, { flip: s.bestMate.r.userColor === 'b', last: s.bestMate.last })}</div><span>Schönstes Matt</span><b>${esc(s.bestMate.name)}</b></div>`);
+  if (s.mvp && s.caps[s.mvp]) t.push(`<div class="pt"><div class="ptp">${pieceSVG(' pnbrqk'.indexOf(s.mvp))}</div><span>MVP</span><b>${PNAME_PL[s.mvp][0].split(' ')[1]}</b></div>`);
+  t.push(`<div class="pt"><b class="num">${s.streak}</b><span>Siege in Folge</span></div>`);
+  t.push(`<div class="pt pk"><b class="num">${s.brill + s.genial}</b><span>!! und !!!</span></div>`);
+  if (s.accN >= 3) t.push(`<div class="pt"><b class="num">${Math.round(s.acc)}<small>%</small></b><span>Präzision</span></div>`);
+  if (s.style) t.push(`<div class="pt full"><span>Schach-Zwilling</span><b>${esc(s.style.top.name)}</b></div>`);
+  if (s.rival) t.push(`<div class="pt full"><span>Erzrivale</span><b>${esc(s.rival.name)} · ${s.rival.w}–${s.rival.d}–${s.rival.l}</b></div>`);
+  if (s.favOp) t.push(`<div class="pt full"><span>Lieblingseröffnung</span><b>${esc(s.favOp[0])}</b></div>`);
+  if (tod) t.push(`<div class="pt full"><span>Stärkste Zeit</span><b>${tod}</b></div>`);
+  return `<small>Dein ${s.year} auf einen Blick</small><div class="rw-persona"><span>Dein Schachtyp</span><b>${esc(s.persona)}</b></div><div class="rw-poster">${t.join('')}</div><div class="rw-brand">♛ ChessWall · Rewind ${s.year}</div><p class="rw-note" style="text-align:center">Tipp: Mach einen Screenshot und teile dein Jahr.</p><div class="row" style="margin-top:10px"><button class="btn" id="cp">Als Text kopieren</button></div>`;
+}
+const decoSVG = t => `<svg class="rw-deco" viewBox="0 0 45 45" aria-hidden="true"><g>${PIECE_PATHS[t]}</g></svg>`;
+const PNAME_PL = { q: ['Die Dame', 'Deine Damen'], r: ['Der Turm', 'Deine Türme'], b: ['Der Läufer', 'Deine Läufer'], n: ['Der Springer', 'Deine Springer'], p: ['Der Bauer', 'Deine Bauern'] };
+function rwJourney(s) {
+  const j = s.journey; if (j.length < 3) return '';
+  const W = 320, H = 130, t0 = j[0].t, t1 = j[j.length - 1].t || t0 + 1;
+  const lo = Math.min(...j.map(x => x.e)), hi = Math.max(...j.map(x => x.e)), pad = Math.max(10, (hi - lo) * .12);
+  const X = t => ((t - t0) / Math.max(1, t1 - t0) * W).toFixed(1), Y = e => (H - (e - lo + pad) / (hi - lo + 2 * pad) * H).toFixed(1);
+  const pts = j.map(x => `${X(x.t)},${Y(x.e)}`).join(' ');
+  return `<svg class="rw-chart" viewBox="-6 -14 ${W + 12} ${H + 22}" preserveAspectRatio="none"><defs><linearGradient id="rwj" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <polygon points="0,${H} ${pts} ${W},${H}" fill="url(#rwj)"/><polyline points="${pts}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <circle cx="${X(s.jPeak.t)}" cy="${Y(s.jPeak.e)}" r="5.5" fill="#ff2e93" stroke="#fff" stroke-width="2"/></svg>`;
+}
+function rwHeat(s) {
+  const y = s.year, start = new Date(y, 0, 1), off = (start.getDay() + 6) % 7, today = new Date();
+  const cells = [], max = Math.max(1, ...Object.values(s.days));
+  for (let i = 0; i < 371; i++) {
+    const dt = new Date(y, 0, 1 + i - off);
+    if (dt.getFullYear() !== y || dt > today) continue;
+    const c = s.days[dt.toDateString()] || 0, lv = c ? Math.min(4, Math.ceil(c / max * 4)) : 0;
+    cells.push(`<rect x="${Math.floor(i / 7) * 11}" y="${(i % 7) * 11}" width="9" height="9" rx="2" class="h${lv}"/>`);
+  }
+  return `<svg class="rw-heat" viewBox="0 0 ${53 * 11} ${7 * 11}">${cells.join('')}</svg><div class="rw-heatlab">${['Jan', 'Apr', 'Jul', 'Okt'].map(m => `<span>${m}</span>`).join('')}</div>`;
+}
+function rwBars(s) {
+  const lab = ['0–4', '4–8', '8–12', '12–16', '16–20', '20–24'];
+  return `<div class="rw-bars">${s.tod.map(b => { const v = b.n >= 5 ? Math.round(b.p / b.n * 100) : null; return `<div class="${s.todBest && b.i === s.todBest.i ? 'top' : ''}"><b>${v != null ? v + '%' : '–'}</b><i style="height:${v != null ? Math.max(6, v) : 4}%"></i><span>${lab[b.i]}</span></div>`; }).join('')}</div>`;
+}
+function rwStack(k, e, total) {
+  const cols = { mate: '#2f6b4e', resign: '#c9a25a', time: '#d23b33', other: '#8d8578' };
+  const sum = Object.values(e).reduce((a, b) => a + b, 0) || 1;
+  return `<div class="rw-stk"><div class="rw-stkh"><b>${k}</b><b class="num">${total}</b></div><div class="rw-stkb">${Object.entries(e).filter(([, v]) => v).map(([t, v]) => `<i style="width:${v / sum * 100}%;background:${cols[t]}"></i>`).join('')}</div><div class="rw-stkl">${Object.entries(e).filter(([, v]) => v).map(([t, v]) => `<span><i style="background:${cols[t]}"></i>${TERM_DE[t]} ${v}</span>`).join('')}</div></div>`;
+}
+const TERM_DE = { mate: 'Matt', resign: 'Aufgabe', time: 'Zeit', other: 'Sonstige' };
 function showRewind(m, s, online) {
   const pct = s.n ? Math.round(s.w / s.n * 100) : 0;
   const hrs = s.hours >= 10 ? Math.round(s.hours) : s.hours.toFixed(1).replace('.', ',');
-  const cards = [
-    ['#2f6b4e', `<small>Dein ${s.year} in Zahlen</small><b class="rw-big">${s.n}</b><p>Partien gespielt${online ? '' : ' (hier in der App)'}.</p>`],
-    ['#151515', `<small>Zeit am Brett</small><b class="rw-big">${hrs}</b><p>Stunden – geschätzt aus deinen Partien. Das sind etwa ${Math.max(1, Math.round(s.hours * 60 / 105))} Kinofilme.</p>`],
-    ['#ff2e93', `<small>Siege</small><b class="rw-big">${s.w}</b><p>${pct} % gewonnen · ${s.d} Remis · ${s.l} Niederlagen</p>`],
-    ['#5b3cc4', `<small>Längste Siegesserie</small><b class="rw-big">${s.streak}</b><p>Siege am Stück. ${s.streak >= 5 ? 'Nicht zu stoppen!' : 'Nächstes Jahr knackst du das.'}</p>`],
-    s.bestWin ? ['#f08a24', `<small>Dein stärkster Sieg</small><b class="rw-mid">${esc(s.bestWin.opp)}</b><p>Elo ${s.bestWin.oppElo} · ${fmtDate(s.bestWin.date)} · ${esc(s.bestWin.site || '')}</p>`] : null,
-    s.favOp ? ['#16b0a6', `<small>Lieblingseröffnung</small><b class="rw-mid">${esc(s.favOp[0])}</b><p>${s.favOp[1].n} Partien · ${Math.round(s.favOp[1].w / s.favOp[1].n * 100)} % gewonnen</p>`] : null,
-    ['#2b2f2a', `<small>Dein Rhythmus</small><b class="rw-mid">${s.weekday}s um ${s.hour} Uhr</b><p>spielst du am liebsten. Stärkster Monat: ${s.busyMonth} mit ${s.busyMonthN} Partien.</p>`],
-    s.favTc ? ['#2f6b4e', `<small>Lieblingstempo</small><b class="rw-mid">${esc(s.favTc)}</b><p>${s.favTcN} Partien${s.eloFrom && s.eloTo ? ` · Elo ${s.eloFrom} → ${s.eloTo} (${s.eloTo - s.eloFrom >= 0 ? '+' : ''}${s.eloTo - s.eloFrom})` : ''}</p>`] : null,
-    ['#16b0a6', `<small>Brillante Züge</small><b class="rw-big">${s.brill}<span class="rw-sym">!!</span></b><p>${s.brill ? `brillante Opfer hat ChessWall in deinen Siegen gefunden${s.brillEx ? ` – zum Beispiel ${esc(s.brillEx.san)} gegen ${esc(s.brillEx.opp || '?')}` : ''}.` : 'in den geprüften Partien. Analysiere mehr Partien – vielleicht versteckt sich einer!'}</p>`],
-    s.genial ? ['#ff2e93', `<small>Geniale Züge</small><b class="rw-big">${s.genial}<span class="rw-sym">!!!</span></b><p>Züge, die eine offene Partie mit einem Opfer entschieden haben${s.genialEx ? ` – zum Beispiel ${esc(s.genialEx.san)} gegen ${esc(s.genialEx.opp || '?')}` : ''}. Das schaffen nur wenige.</p>`] : null,
-    s.style ? ['#5b3cc4', `<small>Dein Schach-Zwilling</small><b class="rw-mid">${esc(s.style.top.name)}</b><p>${s.style.top.sim} % Übereinstimmung – ${esc(s.style.why.slice(0, 2).join(' und '))}. <i>${esc(s.style.top.desc)}</i></p><p style="font-size:15px;opacity:.85">Auch ähnlich: ${s.style.next.map(x => `${esc(x.name)} (${x.sim} %)`).join(', ')}</p>`] : null,
-    s.shortWin ? ['#151515', `<small>Kürzester Sieg</small><b class="rw-big">${s.shortWin.n}</b><p>Züge gegen ${esc(s.shortWin.opp || '?')} – kurz und schmerzlos.</p>`] : null,
-    ['#c9a25a', `<small>Dein Schachtyp ${s.year}</small><b class="rw-mid">${esc(s.persona)}</b><p>${esc(s.pdesc)}</p><button class="btn" id="cp" style="margin-top:14px">Zusammenfassung kopieren</button>`]
-  ].filter(Boolean);
-  m.innerHTML = `<div class="rw-deck" id="deck">${cards.map(([bg, html], i) => `<section class="rw-card" style="background:${bg}"><div class="rw-in">${html}</div><span class="rw-n">${i + 1}/${cards.length}</span></section>`).join('')}</div>
-    <div class="rw-dots" id="dots">${cards.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
-    <div class="nav slim" style="grid-template-columns:1fr 1fr"><button class="btn" id="pv">${ICON.left}</button><button class="btn pri" id="nx">${ICON.right}</button></div>`;
+  const firstM = s.first ? new Date(s.first) : null;
+  const sinceTxt = firstM && (firstM.getMonth() > 0 || firstM.getDate() > 15) ? `Partien seit ${MONTHS[firstM.getMonth()]} ${s.year}` : `Partien in ${s.year}`;
+  const tile = (v, t) => `<div class="rw-tile"><b class="num">${v}</b><span>${t}</span></div>`;
+  const brd = (fen, o) => `<div class="rw-board">${boardSVG(fen, o)}</div>`;
+  const cards = [];
+  const add = (theme, deco, html) => cards.push({ theme, deco, html });
+  add('g', 'k', `<small>Dein Schachjahr ${s.year}</small><b class="rw-big">${s.n}</b><p class="rw-lead">${sinceTxt}${online ? '' : ' (hier in der App)'}.</p><div class="rw-tiles">${tile(s.w, 'gewonnen')}${tile(s.d, 'remis')}${tile(s.l, 'verloren')}</div><p class="rw-note">${pct} % gewonnen</p>`);
+  if (s.journey.length >= 3) {
+    const a = s.journey[0].e, z = s.journey[s.journey.length - 1].e, dd = z - a;
+    add('v', 'r', `<small>Deine Wertungsreise · ${esc(s.tcName[s.jTc[1]] || s.jTc[1])} auf ${esc(s.jTc[0])}</small><b class="rw-mid">${dd >= 0 ? '+' + dd + ' Punkte' : 'Höchstwert ' + s.jPeak.e}</b><p class="rw-lead">${a} → ${z}${dd >= 0 ? '' : ` · auf und ab, aber dein Bestwert bleibt`}. Höchstwert ${s.jPeak.e} am ${fmtDay(s.jPeak.t)}.</p>${rwJourney(s)}<div class="rw-axis"><span>${MONTHS[new Date(s.journey[0].t).getMonth()]}</span><span>heute</span></div>`);
+  }
+  add('k', 'n', `<small>Zeit am Brett</small><b class="rw-big">${hrs}<span class="rw-unit">Std.</span></b><p class="rw-lead">an ${s.daysPlayed} Tagen gespielt${s.topDay ? ` · Rekordtag: ${fmtDay(new Date(s.topDay[0]).getTime())} mit ${s.topDay[1]} Partien` : ''}.</p>${rwHeat(s)}`);
+  if (s.todBest) add('c', 'b', `<small>Wann du am besten spielst</small><b class="rw-mid">${['Nachts', 'Frühmorgens', 'Vormittags', 'Nachmittags', 'Abends', 'Spätabends'][s.todBest.i]} bist du stark.</b><p class="rw-lead">Zwischen ${['0 und 4', '4 und 8', '8 und 12', '12 und 16', '16 und 20', '20 und 24'][s.todBest.i]} Uhr holst du ${Math.round(s.todBest.p / s.todBest.n * 100)} % der Punkte.</p>${rwBars(s)}<p class="rw-note">Anteil der Punkte je Tageszeit (ab 5 Partien).</p>`);
+  const ew = Object.values(s.end.win).reduce((a, b) => a + b, 0), el = Object.values(s.end.loss).reduce((a, b) => a + b, 0);
+  if (ew + el) add('gold', 'p', `<small>So enden deine Partien</small><b class="rw-mid">${s.end.win.mate} Matts gesetzt.</b>${ew ? rwStack('Deine Siege', s.end.win, ew) : ''}${el ? rwStack('Deine Niederlagen', s.end.loss, el) : ''}<p class="rw-note">Remis: ${s.d}</p>`);
+  if (s.bestMate) {
+    const bm = s.bestMate, chips = Object.entries(s.mateCount).sort((a, b) => b[1] - a[1]).slice(0, 4);
+    add('p', 'q', `<small>Dein schönstes Matt</small><b class="rw-mid">${esc(bm.name)}</b><p class="rw-lead">${esc(bm.label)} gegen ${esc(bm.r.opp || '?')}${bm.r.oppElo ? ' (' + bm.r.oppElo + ')' : ''} · ${fmtDay(bm.r.date)}</p>${brd(bm.fen, { flip: bm.r.userColor === 'b', last: bm.last })}<div class="rw-chips">${chips.map(([k, v]) => `<span>${esc(k)} ×${v}</span>`).join('')}</div>`);
+  }
+  if (s.bestWin) {
+    const b = s.bestWin, diff = b.myElo ? b.oppElo - b.myElo : null, bp = s.bestWinPos;
+    add('g', 'k', `<small>Dein größter Sieg</small><b class="rw-mid">Gegen ${b.oppElo}</b><p class="rw-lead">${esc(b.opp)}${diff > 0 ? ` – ${diff} Punkte über dir` : ''}. ${bp ? (bp.term === 'mate' ? `Matt nach ${bp.n} Zügen` : bp.term === 'resign' ? `Aufgabe nach ${bp.n} Zügen` : bp.term === 'time' ? `Gewonnen auf Zeit nach ${bp.n} Zügen` : `${bp.n} Züge`) + '. ' : ''}${fmtDay(b.date)}.</p>${bp ? brd(bp.fen, { flip: b.userColor === 'b', last: bp.last }) : ''}`);
+  }
+  const capSum = Object.values(s.caps).reduce((a, b) => a + b, 0);
+  if (capSum) {
+    const mv = s.mvp, others = ['q', 'r', 'b', 'n', 'p'].filter(x => x !== mv).sort((a, b) => s.caps[b] - s.caps[a]).slice(0, 3);
+    add('c', null, `<small>Deine MVP-Figur</small><div class="rw-mvp">${pieceSVG(' pnbrqk'.indexOf(mv) * (1))}</div><b class="rw-mid">${PNAME_PL[mv][0]}.</b><p class="rw-lead">${PNAME_PL[mv][1]} haben ${s.caps[mv].toLocaleString('de-DE')} Figuren geschlagen${s.mby[mv] ? ` und ${s.mby[mv]}-mal matt gesetzt` : ''}.</p><div class="rw-tiles">${others.map(o => tile(s.caps[o].toLocaleString('de-DE'), PNAME_PL[o][0].split(' ')[1] + '-Schläge')).join('')}</div>`);
+  }
+  if (s.castPct != null && s.longN >= 5) add('t', 'r', `<small>Rochade</small><b class="rw-mid">In ${s.castPct} % deiner Partien rochierst du.</b><p class="rw-lead">${s.castMove ? `Meist bis Zug ${s.castMove}. ` : ''}Gezählt: ${s.longN} Partien ab 15 Zügen.</p><div class="rw-tiles">${tile(s.castK, 'kurz (O-O)')}${tile(s.castQ, 'lang (O-O-O)')}${tile(`${s.castScore ?? '–'}%`, `Punkte mit Rochade${s.noCastScore != null ? ` · ohne ${s.noCastScore}%` : ''}`)}</div>`);
+  if (s.favOp) { const [nm, o] = s.favOp; const fa = o.line ? fenAfter(o.line) : null; add('k', 'n', `<small>Lieblingseröffnung</small><b class="rw-mid">${esc(nm)}</b><p class="rw-lead">${o.n} Partien · ${Math.round(o.p / o.n * 100)} % der Punkte geholt.</p>${fa ? brd(fa.fen, { flip: o.color === 'b', last: fa.last }) : ''}`); }
+  if (s.accN >= 3) add('gold', 'b', `<small>Präzision</small><b class="rw-big">${Math.round(s.acc)}<span class="rw-unit">%</span></b><p class="rw-lead">So nah waren deine Züge an der Engine – aus ${s.accN} analysierten Partien. Das entspricht etwa ≈${estElo(s.acc)}.</p><div class="rw-tiles">${tile(s.accW != null ? Math.round(s.accW) + '%' : '–', 'mit Weiß')}${tile(s.accB != null ? Math.round(s.accB) + '%' : '–', 'mit Schwarz')}${tile(s.accBest ? Math.round(s.accBest.a) + '%' : '–', 'beste Partie')}</div>`);
+  add('t', 'b', `<small>Brillante Züge</small><b class="rw-big">${s.brill}<span class="rw-sym">!!</span></b><p class="rw-lead">${s.brill ? `Brillante Opfer hat ChessWall in deinen Partien gefunden${s.brillEx ? ` – zum Beispiel ${esc(s.brillEx.san)} gegen ${esc(s.brillEx.opp || '?')}` : ''}.` : 'in den geprüften Partien. Lass unter „Beste Momente“ mehr Partien durchsuchen – vielleicht versteckt sich einer!'}</p>`);
+  if (s.genial) add('p', 'q', `<small>Geniale Züge</small><b class="rw-big">${s.genial}<span class="rw-sym">!!!</span></b><p class="rw-lead">Züge, die eine offene Partie mit einem Opfer entschieden haben${s.genialEx ? ` – zum Beispiel ${esc(s.genialEx.san)} gegen ${esc(s.genialEx.opp || '?')}` : ''}. Das schaffen nur wenige.</p>`);
+  if (s.rival) { const r = s.rival; add('v', 'n', `<small>Dein Erzrivale</small><b class="rw-mid">${esc(r.name)}</b><p class="rw-lead">${r.n}-mal habt ihr gespielt. ${r.w > r.l ? 'Du hast die Nase vorn!' : r.w < r.l ? 'Zeit für die Revanche!' : 'Völlig ausgeglichen.'}</p><div class="rw-duel"><span style="flex:${r.w || .2}">${r.w}</span><span style="flex:${r.d || .2}">${r.d}</span><span style="flex:${r.l || .2}">${r.l}</span></div><div class="rw-duell"><span>Siege</span><span>Remis</span><span>Niederlagen</span></div>`); }
+  add('g', 'p', `<small>Längste Siegesserie</small><b class="rw-big">${s.streak}</b><p class="rw-lead">Siege am Stück. ${s.streak >= 5 ? 'Nicht zu stoppen!' : 'Nächstes Jahr knackst du das.'}</p><div class="rw-streak">${Array.from({ length: Math.min(30, s.streak) }, (_, i) => `<i style="animation-delay:${i * 40}ms"></i>`).join('')}${s.streak > 30 ? '<span>+' + (s.streak - 30) + '</span>' : ''}</div>`);
+  if (s.style) add('v', 'k', `<small>Dein Schach-Zwilling</small><b class="rw-mid">${esc(s.style.top.name)}</b><p class="rw-lead">${s.style.top.sim} % Übereinstimmung – ${esc(s.style.why.slice(0, 2).join(' und '))}.</p><p class="rw-note"><i>${esc(s.style.top.desc)}</i></p><p class="rw-note">Auch ähnlich: ${s.style.next.map(x => `${esc(x.name)} (${x.sim} %)`).join(', ')}</p>`);
+  add('k', null, rwPoster(s, pct, hrs));
+  m.innerHTML = `<div class="rw-prog" id="prog">${cards.map(() => '<i></i>').join('')}</div>
+    <div class="rw-deck" id="deck">${cards.map((c, i) => `<section class="rw-card th-${c.theme}">${c.deco ? decoSVG(c.deco) : ''}<div class="rw-in">${c.html}</div><span class="rw-n">${i + 1}/${cards.length}</span></section>`).join('')}</div>
+    <div class="rw-foot"><button class="linkbtn" id="skip">Zur Zusammenfassung</button><div class="rw-nav"><button class="iconbtn" id="pv" aria-label="Zurück">${ICON.left}</button><button class="iconbtn pri" id="nx" aria-label="Weiter">${ICON.right}</button></div></div>`;
   const deck = $('#deck', m);
   const idx = () => Math.round(deck.scrollLeft / deck.clientWidth);
+  const mark = () => { const k = idx(); $$('#prog i', m).forEach((d, i) => d.classList.toggle('on', i <= k)); $$('.rw-card', m).forEach((c, i) => c.classList.toggle('vis', i === k)); };
   const goTo = i => deck.scrollTo({ left: clamp(i, 0, cards.length - 1) * deck.clientWidth, behavior: 'smooth' });
-  deck.addEventListener('scroll', () => { const k = idx(); $$('#dots i', m).forEach((d, i) => d.classList.toggle('on', i === k)); }, { passive: true });
+  deck.addEventListener('scroll', mark, { passive: true });
   $('#pv', m).onclick = () => goTo(idx() - 1);
   $('#nx', m).onclick = () => { goTo(idx() + 1); sfx.play('move'); };
-  deck.onclick = e => { if (e.target.closest('button')) return; const r = deck.getBoundingClientRect(); goTo(idx() + (e.clientX - r.left > r.width / 3 ? 1 : -1)); };
+  $('#skip', m).onclick = () => goTo(cards.length - 1);
+  deck.onclick = e => { if (e.target.closest('button')) return; const r = deck.getBoundingClientRect(); const fw = e.clientX - r.left > r.width / 3; goTo(idx() + (fw ? 1 : -1)); if (fw) sfx.play('move'); };
+  mark();
   if ($('#cp', m)) $('#cp', m).onclick = async () => {
-    const txt = `Mein Chess Rewind ${s.year} (ChessWall): ${s.n} Partien, ${s.w} Siege (${pct} %), ca. ${hrs} Stunden am Brett, längste Serie ${s.streak}${s.favOp ? ', Lieblingseröffnung ' + s.favOp[0] : ''}. Mein Schachtyp: ${s.persona}.`;
+    const txt = `Mein Chess Rewind ${s.year} (ChessWall): ${s.n} Partien, ${s.w} Siege (${pct} %), ca. ${hrs} Stunden am Brett, längste Serie ${s.streak}${s.jPeak ? ', Höchstwert ' + s.jPeak.e : ''}${s.bestMate ? ', schönstes Matt: ' + s.bestMate.name : ''}${s.favOp ? ', Lieblingseröffnung ' + s.favOp[0] : ''}. Mein Schachtyp: ${s.persona}.`;
     try { await navigator.clipboard.writeText(txt); toast('Kopiert – teile es mit deinen Freunden!'); } catch (e) { toast('Kopieren nicht möglich.'); }
   };
   sfx.play('good');
